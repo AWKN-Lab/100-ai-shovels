@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI接单需求诊断器</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f6f5f2; color:#2b2b2b; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .sub { font-size:13px; color:#888; margin-bottom:20px; line-height:1.6; }
+  .card { background:#fff; border-radius:14px; padding:18px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
+  label { font-size:14px; font-weight:600; display:block; margin-bottom:8px; }
+  textarea { width:100%; height:120px; border:1px solid #e2e0da; border-radius:10px; padding:12px; font-size:14px; line-height:1.7; resize:vertical; font-family:inherit; }
+  textarea:focus { outline:none; border-color:#3a7d6e; }
+  .go { width:100%; background:#3a7d6e; color:#fff; border:none; border-radius:10px; padding:13px; font-size:16px; font-weight:600; cursor:pointer; margin-top:12px; }
+  .out { border-left:3px solid #3a7d6e; padding-left:14px; margin-bottom:18px; }
+  .out h3 { font-size:15px; margin-bottom:6px; }
+  .out .fit { font-size:12px; color:#999; margin-bottom:8px; }
+  .out ul { list-style:none; }
+  .out li { font-size:13.5px; line-height:1.7; margin-bottom:5px; padding-left:14px; position:relative; }
+  .out li::before { content:"·"; position:absolute; left:0; color:#3a7d6e; font-weight:700; }
+  .warn { background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; }
+  .warn b { color:#c2410c; }
+  .hint { font-size:12px; color:#aaa; text-align:center; margin-top:14px; line-height:1.6; }
+  .cp { background:#eef5f3; color:#2c5d52; border:1px solid #bcd8d1; border-radius:6px; padding:3px 10px; font-size:12px; cursor:pointer; margin-top:8px; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .stat { background:#f2faf7; border:1px solid #d5e8e0; border-radius:10px; padding:10px 12px; }
+  .stat b { display:block; font-size:17px; color:#2c5d52; }
+  .stat span { font-size:11.5px; color:#7a9a91; line-height:1.5; }
+  .calc { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .calc select, .calc input { border:1px solid #e2e0da; border-radius:8px; padding:8px 10px; font-size:13px; font-family:inherit; }
+  .calc input { width:70px; }
+  .price { font-size:15px; font-weight:700; color:#2c5d52; margin-top:10px; }
+  .copyblk { background:#f2faf7; border:1px dashed #bcd8d1; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; white-space:pre-wrap; margin-top:8px; }
+  details { margin-top:10px; }
+  summary { font-size:13.5px; font-weight:600; color:#2c5d52; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧾 AI接单需求诊断器</h1>
+  <p class="sub">把客户发来的原话粘进来，判断它属于哪类 AI 服务，给你交付清单、可直接发给客户的需求确认单、报价参考、防坑底线，以及「这份单能不能打包成标准品反复卖」的判断。纯本地运行，内容不上传。</p>
+
+  <div class="card">
+    <label>① 客户需求原话</label>
+    <textarea id="src" placeholder="例：帮我做个公司介绍PPT，周五要，最好大气一点 / 想要一个能自动发小红书的工具……"></textarea>
+    <button class="go" onclick="run()">诊断这份需求</button>
+  </div>
+
+  <div class="card" id="result" style="display:none;"></div>
+
+  <div class="card">
+    <label>📊 闲鱼 AI 服务行情速查（2026 上半年官方口径）</label>
+    <div class="stats">
+      <div class="stat"><b>981.6 万单</b><span>上半年 AI 服务订单，同比 +157%</span></div>
+      <div class="stat"><b>897 元</b><span>卖家月均成交额——是流水不是利润，是地板不是天花板</span></div>
+      <div class="stat"><b>+1732%</b><span>AI 编程建站订单增速（第一大增速品类）</span></div>
+      <div class="stat"><b>+1425%</b><span>AI 漫剧订单增速（第二）</span></div>
+      <div class="stat"><b>+264%</b><span>AI PPT 与办公类订单增速</span></div>
+      <div class="stat"><b>45.1%</b><span>AI 技能接单占全部 AI 订单的比例</span></div>
+      <div class="stat"><b>62.4%</b><span>女性卖家占比；四线城市卖家占 32.2% 居第一</span></div>
+      <div class="stat"><b>1.7 万份</b><span>有人半年卖出的 AI 漫剧教程——卖「次」不如卖「份」</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <label>💰 报价参考计算器（行情示意，非定价建议）</label>
+    <div class="calc">
+      <select id="cCat">
+        <option value="code">AI 编程/建站/自动化</option>
+        <option value="ppt">AI PPT/办公文档</option>
+        <option value="video">AI 漫剧/短视频</option>
+        <option value="design">AI 图文/文案/设计</option>
+      </select>
+      <select id="cSize">
+        <option value="1">轻量单（1-2 小时）</option>
+        <option value="2.5" selected>常规单（半天）</option>
+        <option value="5">大单（1-3 天）</option>
+        <option value="10">定制大单（一周级）</option>
+      </select>
+      <select id="cRush">
+        <option value="1">正常交付</option>
+        <option value="1.4">加急（24-48 小时）</option>
+      </select>
+    </div>
+    <div class="price" id="cOut">—</div>
+    <p class="hint" style="text-align:left;">基准价参考公开报道中的常见接单行情折算，仅供开场谈判锚定，实际以你的水平和沟通为准。</p>
+  </div>
+
+  <p class="hint">数据来源：闲鱼官方 2026-07-29 披露（订单量、增速、卖家结构）；报价区间为公开报道常见行情示意，不构成定价建议。</p>
+</div>
+
+<script>
+const CATS = [
+  { name:"AI 编程/建站/自动化", key:"code", kw:["网站","网页","小程序","代码","脚本","爬虫","自动化","工具","软件","app","APP","系统","bot","机器人","插件"], fit:"技术门槛最高、客单价最高，也是闲鱼上订单增速最快的品类（+1732%）", items:["先确认：具体功能清单、用在什么平台（网页/微信/桌面）、要不要源码","交付物：可运行成品 + 简单使用说明；源码是否交付要提前谈","拆里程碑：先做最小可用版收第一笔款，再迭代","明确维护范围：交付后 bug 修复包内，新需求另计"], base:300, unit:"个功能点 50-300 元" },
+  { name:"AI PPT/办公文档", key:"ppt", kw:["ppt","PPT","简历","报告","文档","方案","表格","excel","Excel","总结","周报","标书"], fit:"门槛最低、竞争最猛（订单 +264%），拼的是交付速度和排版审美", items:["先确认：页数、用途（汇报/投标/路演）、有没有模板或品牌色要求","交付物：可编辑源文件（PPTX/Word），不是截图或 PDF","先发大纲或前 3 页确认风格，再做完剩余部分","明确修改次数：含 2 轮修改，加页另计"], base:120, unit:"每页 10-40 元" },
+  { name:"AI 漫剧/短视频", key:"video", kw:["视频","漫剧","动画","短剧","剪辑","口播","数字人","宣传片","抖音","带货视频"], fit:"闲鱼上增速第二快的品类（+1425%）；教程生意（半年 1.7 万份）比接单本身更好卖", items:["先确认：时长、风格参考、要不要配音字幕、商用还是自用","交付物：成片视频文件 + 可再剪辑的工程/素材（视约定）","先出 15 秒样片确认风格，再批量做","AI 生成内容按平台规则标注，商用注意素材版权"], base:200, unit:"每条 100-800 元" },
+  { name:"AI 图文/文案/设计", key:"design", kw:["文案","公众号","小红书","海报","logo","LOGO","头像","配图","推文","起名","详情页","主图"], fit:"最容易起步，也最容易被白嫖，防比稿是重点", items:["先确认：用途平台、字数/尺寸、风格参考、要不要商用授权","交付物：源文件（PSD/可编辑稿）或按约定的高清成图","小样打水印确认后再给无水印成品","批量需求按篇/按张阶梯报价"], base:80, unit:"每篇/每张 30-300 元" }
+];
+const PACK_HINTS = {
+  code:"可打包方向：把通用功能（如自动发帖脚本、数据整理工具）做成标准品上架；或把踩坑过程写成部署教程——同一份时间卖多次。",
+  ppt:"可打包方向：沉淀行业模板（汇报/标书/路演）+ 填写说明当模板卖；把改稿经验写成「AI 做 PPT 的 20 个指令」当教程卖。",
+  video:"可打包方向：风格模板 + 提示词工程打包成「漫剧工作流」；参考闲鱼上有人半年卖出 1.7 万份 AI 漫剧教程——卖方法比卖成品杠杆高。",
+  design:"可打包方向：把高频风格做成提示词包/素材包；把「从需求到成图」的流程写成图文教程，挂到教程栏长期收单。"
+};
+function run(){
+  const src=document.getElementById('src').value.trim();
+  if(!src){ alert('先粘贴客户需求原话'); return; }
+  const low=src.toLowerCase();
+  const hits=CATS.map(c=>({...c, score:c.kw.filter(k=>low.includes(k.toLowerCase())).length})).filter(c=>c.score>0).sort((a,b)=>b.score-a.score);
+  const out=document.getElementById('result'); out.style.display='block';
+  if(!hits.length){
+    out.innerHTML=`<div class="out"><h3>没有命中常见品类关键词</h3><ul><li>先用一句话跟客户对齐：最终交付物是什么、给谁用、什么时候要</li><li>对照四类再判断：编程建站 / PPT办公 / 漫剧短视频 / 图文设计</li><li>判断不了就别硬接——需求说不清的单，交付时最容易扯皮</li></ul></div>`;
+    return;
+  }
+  const c=hits[0];
+  const confirm=`【需求确认单】\n品类：${c.name}\n最终交付物：${c.items[0].replace('先确认：','')}\n交付形式：${c.items[1].replace('交付物：','')}\n交付时间：____（和客户约定，加急另计）\n修改次数：含 2 轮，超出按 ____ 元/轮\n定金：____%（建议 30%-50%）\n源文件：□ 交付 □ 不交付（提前谈死）`;
+  const pack=(()=>{ for(const k in PACK_HINTS){ if(low.includes('教程')||low.includes('模板')||low.includes('工作流')) return PACK_HINTS[k]; } return PACK_HINTS[c.key]; })();
+  out.innerHTML=
+  hits.slice(0,2).map(x=>`<div class="out"><h3>${x.name}</h3><div class="fit">${x.fit}</div><ul>${x.items.map(i=>`<li>${i}</li>`).join('')}<li><b>报价思路</b>：${x.base<=120?'单价低（几十到两三百），靠走量和回头客':'常见行情从几十元到数千元不等，按功能点/条数报价，不按小时'}</li></ul></div>`).join('')+
+  `<div class="out"><h3>📤 可直接发给客户的需求确认单</h3><div class="copyblk" id="confirmBlk">${confirm}</div><button class="cp" onclick="cp('confirmBlk',this)">复制确认单</button></div>`+
+  `<div class="out"><h3>📦 这单能不能「卖份」？</h3><ul><li>${pack}</li><li>判断标准：交付物里有没有「换个人名/换个行业就能复用」的部分——有就能打包，没有就纯卖时间</li><li>月均 897 元的卖家有几十万，半年卖 1.7 万份教程的卖家只有一个：同样是 AI，卖「次」不如卖「份」</li></ul></div>`+
+  `<div class="warn"><b>接单前四条底线</b>：① 先收 30%–50% 定金再动手；② 修改次数写进沟通记录（含 2 轮，超出另计）；③ 源文件交付与否提前谈死；④ 「先做个看看」= 比稿，礼貌拒绝或收样稿费。<br><b>比稿应对话术</b>：可以复制下面这句直接回——<div class="copyblk" id="bigaoBlk">理解您想多比较几家。我可以先发过往同类案例给您参考；正式制作需要收 ${'30%'} 定金起步，样稿可单独付费定制。期待合作～</div><button class="cp" onclick="cp('bigaoBlk',this)">复制话术</button></div>`;
+  calc();
+  out.scrollIntoView({behavior:'smooth'});
+}
+function calc(){
+  const c=CATS.find(x=>x.key===document.getElementById('cCat').value);
+  const s=parseFloat(document.getElementById('cSize').value);
+  const r=parseFloat(document.getElementById('cRush').value);
+  const mid=c.base*s*r, lo=Math.round(mid*0.7/10)*10, hi=Math.round(mid*1.5/10)*10;
+  document.getElementById('cOut').textContent=`参考区间：约 ${lo} – ${hi} 元（${c.unit}${r>1?'，含加急系数':''}）`;
+}
+function cp(id,btn){
+  const t=document.getElementById(id).innerText;
+  const restore=id==='confirmBlk'?'复制确认单':'复制话术';
+  const done=()=>{ btn.textContent='已复制'; setTimeout(()=>{ btn.textContent=restore; },1500); };
+  if(navigator.clipboard){ navigator.clipboard.writeText(t).then(done).catch(()=>fallback()); } else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+}
+['cCat','cSize','cRush'].forEach(id=>document.getElementById(id).addEventListener('change',calc));
+calc();
+</script>
+</body>
+</html>
