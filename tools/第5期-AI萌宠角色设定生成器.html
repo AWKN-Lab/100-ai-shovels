@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI萌宠角色设定生成器</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#fff8f3; color:#2b2320; padding:24px 16px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  .card { background:#fff; border-radius:16px; padding:28px 24px; box-shadow:0 4px 20px rgba(43,35,32,.08); margin-bottom:16px; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .sub { color:#8a7a70; font-size:14px; line-height:1.6; margin-bottom:18px; }
+  label { display:block; font-size:14px; font-weight:600; margin:14px 0 6px; }
+  input[type=text], select { width:100%; padding:10px 12px; border:1px solid #e3d5c8; border-radius:10px; font-size:15px; background:#fffdfb; }
+  input[type=text]:focus { outline:none; border-color:#f59e0b; }
+  .hint { font-size:12px; color:#a09287; margin-top:4px; }
+  button { width:100%; margin-top:20px; padding:13px; border:none; border-radius:12px; background:#f59e0b; color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
+  button:active { opacity:.85; }
+  .result { display:none; }
+  .rolecard { background:#fffaf2; border:1px solid #f3e3c8; border-radius:12px; padding:16px; margin-bottom:14px; }
+  .rolecard h3 { font-size:16px; margin-bottom:8px; color:#b45309; }
+  .rolecard p { font-size:14px; line-height:1.7; margin:4px 0; }
+  .ep { background:#fdf6ec; border-radius:10px; padding:12px 14px; margin:8px 0; font-size:14px; line-height:1.7; }
+  .ep b { color:#b45309; }
+  .warn { margin-top:14px; padding:12px 14px; background:#fef2f2; border-radius:10px; font-size:13px; line-height:1.7; color:#b91c1c; }
+  ul { padding-left:20px; font-size:14px; line-height:1.8; color:#4a3f38; }
+  .foot { text-align:center; font-size:12px; color:#b8aa9e; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🐾 AI萌宠角色设定生成器</h1>
+    <p class="sub">AI萌宠账号跑出来的共同点：不是宠物多可爱，而是角色立得住。填三个设定，帮你生成一张角色卡、前三集剧情钩子和更新节奏建议——照着这个框架先发10条再谈变现。</p>
+
+    <label>主角是什么动物？</label>
+    <select id="animal">
+      <option>橘猫</option><option>柯基</option><option>布偶猫</option><option>柴犬</option>
+      <option>小土狗</option><option>鹦鹉</option><option>兔子</option><option>小狐狸</option>
+    </select>
+
+    <label>它最招人喜欢（也最添麻烦）的人性缺点是什么？</label>
+    <input type="text" id="flaw" placeholder="例：爱面子死不认错 / 一到周一就装病 / 抠门到极致">
+    <p class="hint">跑通案例的公式：观众追的是固定角色的人性缺点，不是画面多精致。</p>
+
+    <label>谁总在替它收拾场面？</label>
+    <input type="text" id="counter" placeholder="例：毒舌猫闺蜜 / 操心的柴犬室友 / 冷静的鹦鹉同事">
+
+    <label>它们反复上演的人类日常场景是什么？</label>
+    <input type="text" id="scene" placeholder="例：合租打工 / 摆摊创业 / 相亲催婚 / 逛商场">
+
+    <button onclick="gen()">🎬 生成角色卡和前三集</button>
+  </div>
+
+  <div class="card result" id="result">
+    <div class="rolecard">
+      <h3 id="rname"></h3>
+      <p id="rset"></p>
+      <p id="rcatch"></p>
+      <p id="rconf"></p>
+    </div>
+    <div id="eps"></div>
+    <p style="font-weight:600;font-size:14px;margin:14px 0 6px;">更新节奏建议</p>
+    <ul>
+      <li>先发10条再谈变现：前期别急着接商单，账号标签稳了商单才会升级。</li>
+      <li>工作日每天3-4小时业余投入即可支撑日更或隔日更，别一上来就全职。</li>
+      <li>每集结尾留一个"下一集"的钩子，观众追的是连续性。</li>
+      <li>保留提示词、参数和修改记录，既是迭代资产，也是维权证据。</li>
+    </ul>
+    <div class="warn">⚠️ 合规三条：发布时按平台要求做AI生成内容标识；不挪用他人宠物形象、声音和现成IP画面；AI生成内容能否算作品看独创性，创作记录留好。</div>
+  </div>
+
+  <p class="foot">生成结果供创作参考 · 框架依据公开报道中跑通案例的共同设定整理</p>
+</div>
+
+<script>
+function gen(){
+  var animal=document.getElementById('animal').value;
+  var flaw=document.getElementById('flaw').value.trim();
+  var counter=document.getElementById('counter').value.trim();
+  var scene=document.getElementById('scene').value.trim();
+  if(!flaw||!counter||!scene){ alert('请把三个设定都填上'); return; }
+
+  document.getElementById('rname').textContent = '角色卡：'+animal+'「'+flaw.slice(0,6)+'」担当';
+  document.getElementById('rset').innerHTML = '<b>人设一句话：</b>一只'+animal+'，'+flaw+'，在「'+scene+'」里反复栽跟头。';
+  document.getElementById('rcatch').innerHTML = '<b>固定关系：</b>'+counter+'永远在替它收拾场面——观众看的不是它赢，是这对搭档怎么收场。';
+  document.getElementById('rconf').innerHTML = '<b>冲突模式（可无限复用）：</b>'+flaw+' → 惹出麻烦 → '+counter+'被迫救场 → 下一集接着犯。';
+
+  var eps=[
+    '<b>第1集 · 立人设：</b>'+scene+'的第一个日常，'+flaw+'第一次闯祸，'+counter+'第一次救场。结尾留一句它的口头禅。',
+    '<b>第2集 · 升级冲突：</b>同样的'+scene+'，这次'+flaw+'把麻烦惹大了些，'+counter+'差点救不回来——观众第一次怀疑这对搭档。',
+    '<b>第3集 · 留钩子：</b>麻烦看似解决，结尾埋一个新麻烦的影子，让评论区开始猜"下一集怎么办"。'
+  ];
+  var box=document.getElementById('eps'); box.innerHTML='';
+  eps.forEach(function(t){ var d=document.createElement('div'); d.className='ep'; d.innerHTML=t; box.appendChild(d); });
+
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

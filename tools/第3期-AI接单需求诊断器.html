@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI接单需求诊断器</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f6f5f2; color:#2b2b2b; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .sub { font-size:13px; color:#888; margin-bottom:20px; line-height:1.6; }
+  .card { background:#fff; border-radius:14px; padding:18px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
+  label { font-size:14px; font-weight:600; display:block; margin-bottom:8px; }
+  textarea { width:100%; height:120px; border:1px solid #e2e0da; border-radius:10px; padding:12px; font-size:14px; line-height:1.7; resize:vertical; font-family:inherit; }
+  textarea:focus { outline:none; border-color:#3a7d6e; }
+  .go { width:100%; background:#3a7d6e; color:#fff; border:none; border-radius:10px; padding:13px; font-size:16px; font-weight:600; cursor:pointer; margin-top:12px; }
+  .out { border-left:3px solid #3a7d6e; padding-left:14px; margin-bottom:18px; }
+  .out h3 { font-size:15px; margin-bottom:6px; }
+  .out .fit { font-size:12px; color:#999; margin-bottom:8px; }
+  .out ul { list-style:none; }
+  .out li { font-size:13.5px; line-height:1.7; margin-bottom:5px; padding-left:14px; position:relative; }
+  .out li::before { content:"·"; position:absolute; left:0; color:#3a7d6e; font-weight:700; }
+  .warn { background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; }
+  .warn b { color:#c2410c; }
+  .hint { font-size:12px; color:#aaa; text-align:center; margin-top:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧾 AI接单需求诊断器</h1>
+  <p class="sub">把客户发来的原话粘进来，判断它属于哪类 AI 服务，给你交付清单、接单前要确认的问题和防坑底线。纯本地运行，内容不上传。</p>
+
+  <div class="card">
+    <label>① 客户需求原话</label>
+    <textarea id="src" placeholder="例：帮我做个公司介绍PPT，周五要，最好大气一点 / 想要一个能自动发小红书的工具……"></textarea>
+    <button class="go" onclick="run()">诊断这份需求</button>
+  </div>
+
+  <div class="card" id="result" style="display:none;"></div>
+  <p class="hint">报价区间为公开报道中的常见行情示意，不构成定价建议；实际定价请结合自身水平与沟通确认。</p>
+</div>
+
+<script>
+const CATS = [
+  { name:"AI 编程/建站/自动化", kw:["网站","网页","小程序","代码","脚本","爬虫","自动化","工具","软件","app","APP","系统"], fit:"技术门槛最高、客单价最高，也是闲鱼上订单增速最快的品类", items:["先确认：具体功能清单、用在什么平台（网页/微信/桌面）、要不要源码","交付物：可运行成品 + 简单使用说明；源码是否交付要提前谈","拆里程碑：先做最小可用版收第一笔款，再迭代","明确维护范围：交付后 bug 修复包内，新需求另计"], price:"常见行情从几十元的脚本到数千元的定制站不等，按功能点报价，不按小时" },
+  { name:"AI PPT/办公文档", kw:["ppt","PPT","简历","报告","文档","方案","表格","excel","Excel","总结"], fit:"门槛最低、竞争最猛，拼的是交付速度和排版审美", items:["先确认：页数、用途（汇报/投标/路演）、有没有模板或品牌色要求","交付物：可编辑源文件（PPTX/Word），不是截图或 PDF","先发大纲或前 3 页确认风格，再做完剩余部分","明确修改次数：含 2 轮修改，加页另计"], price:"单价低（几十到两三百），靠走量和回头客" },
+  { name:"AI 漫剧/短视频", kw:["视频","漫剧","动画","短剧","剪辑","口播","数字人","宣传片"], fit:"闲鱼上增速第二快的品类，教程生意比接单本身更好卖", items:["先确认：时长、风格参考、要不要配音字幕、商用还是自用","交付物：成片视频文件 + 可再剪辑的工程/素材（视约定）","先出 15 秒样片确认风格，再批量做","AI 生成内容按平台规则标注，商用注意素材版权"], price:"按条或按分钟报；同款模板批量交付可大幅摊薄成本" },
+  { name:"AI 图文/文案/设计", kw:["文案","公众号","小红书","海报","logo","LOGO","头像","配图","推文","起名"], fit:"最容易起步，也最容易被白嫖，防比稿是重点", items:["先确认：用途平台、字数/尺寸、风格参考、要不要商用授权","交付物：源文件（PSD/可编辑稿）或按约定的高清成图","小样打水印确认后再给无水印成品","批量需求按篇/按张阶梯报价"], price:"几十到几百，套餐化（3 条/5 条）比单卖划算" }
+];
+function run(){
+  const src=document.getElementById('src').value.trim();
+  if(!src){ alert('先粘贴客户需求原话'); return; }
+  const low=src.toLowerCase();
+  const hits=CATS.map(c=>({...c, score:c.kw.filter(k=>low.includes(k.toLowerCase())).length})).filter(c=>c.score>0).sort((a,b)=>b.score-a.score);
+  const out=document.getElementById('result'); out.style.display='block';
+  if(!hits.length){
+    out.innerHTML=`<div class="out"><h3>没有命中常见品类关键词</h3><ul><li>先用一句话跟客户对齐：最终交付物是什么、给谁用、什么时候要</li><li>对照四类再判断：编程建站 / PPT办公 / 漫剧短视频 / 图文设计</li><li>判断不了就别硬接——需求说不清的单，交付时最容易扯皮</li></ul></div>`;
+    return;
+  }
+  out.innerHTML=hits.slice(0,2).map(c=>`<div class="out"><h3>${c.name}</h3><div class="fit">${c.fit}</div><ul>${c.items.map(i=>`<li>${i}</li>`).join('')}<li><b>报价思路</b>：${c.price}</li></ul></div>`).join('')+
+  `<div class="warn"><b>接单前四条底线</b>：① 先收 30%–50% 定金再动手；② 修改次数写进沟通记录（含 2 轮，超出另计）；③ 源文件交付与否提前谈死；④ 「先做个看看」= 比稿，礼貌拒绝或收样稿费。</div>`;
+  out.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
