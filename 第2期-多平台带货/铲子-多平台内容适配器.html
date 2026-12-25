@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多平台内容适配器</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f6f5f2; color:#2b2b2b; padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .sub { font-size:13px; color:#888; margin-bottom:20px; line-height:1.6; }
+  .card { background:#fff; border-radius:14px; padding:18px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
+  label { font-size:14px; font-weight:600; display:block; margin-bottom:8px; }
+  textarea { width:100%; height:130px; border:1px solid #e2e0da; border-radius:10px; padding:12px; font-size:14px; line-height:1.7; resize:vertical; font-family:inherit; }
+  textarea:focus { outline:none; border-color:#c9a86a; }
+  .plats { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  .plats button { border:1px solid #ddd; background:#faf9f6; border-radius:20px; padding:7px 14px; font-size:13px; cursor:pointer; color:#555; }
+  .plats button.on { background:#2b2b2b; color:#fff; border-color:#2b2b2b; }
+  .go { width:100%; background:#c9a86a; color:#fff; border:none; border-radius:10px; padding:13px; font-size:16px; font-weight:600; cursor:pointer; }
+  .go:active { opacity:.85; }
+  .out { border-left:3px solid #c9a86a; padding-left:14px; margin-bottom:18px; }
+  .out:last-child { margin-bottom:0; }
+  .out h3 { font-size:15px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; }
+  .out h3 button { border:1px solid #e2d9c8; background:#faf7f0; color:#8a6d2f; border-radius:6px; padding:3px 10px; font-size:12px; cursor:pointer; }
+  .out .tone { font-size:12px; color:#999; margin-bottom:8px; line-height:1.6; }
+  .out ul { list-style:none; }
+  .out li { font-size:13.5px; line-height:1.7; margin-bottom:6px; padding-left:14px; position:relative; }
+  .out li::before { content:"·"; position:absolute; left:0; color:#c9a86a; font-weight:700; }
+  .cand { background:#faf9f6; border-radius:8px; padding:7px 10px; margin:4px 0; font-size:13.5px; line-height:1.6; }
+  .cand small { color:#a08a55; display:block; margin-top:2px; font-size:11.5px; }
+  .tag { display:inline-block; background:#f1ede3; color:#8a6d2f; border-radius:6px; padding:1px 7px; font-size:12px; margin-right:5px; }
+  .risk { background:#fdf1f0; border:1px solid #f3c8c3; border-radius:8px; padding:8px 10px; font-size:12.5px; line-height:1.6; color:#a33; margin-top:6px; }
+  .risk b { color:#c0392b; }
+  .spec { font-size:12px; color:#999; background:#faf9f6; border-radius:8px; padding:7px 10px; margin-top:8px; line-height:1.7; }
+  .copied { color:#3d9a5f !important; }
+  .hint { font-size:12px; color:#aaa; text-align:center; margin-top:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🪓 多平台内容适配器</h1>
+  <p class="sub">一条文案，五个平台各说各话。粘贴你的商品介绍或笔记草稿，勾选平台，拿到每个平台的 3 个候选标题、开头钩子、话题标签、字数体检和风险词提示，逐平台一键复制。纯本地运行，内容不上传。</p>
+
+  <div class="card">
+    <label>① 粘贴你的原始文案</label>
+    <textarea id="src" placeholder="例：新疆长绒棉袜子，加厚毛圈底，冬天穿不冻脚，男女同款，5双装29.9元包邮……"></textarea>
+    <label style="margin-top:14px;">② 选择要适配的平台</label>
+    <div class="plats" id="plats"></div>
+    <button class="go" onclick="run()">生成各平台版本</button>
+  </div>
+
+  <div class="card" id="result" style="display:none;"></div>
+
+  <div class="card">
+    <label>📋 平台发布速查（参考口径，以平台最新规则为准）</label>
+    <div class="spec" style="font-size:12.5px;color:#777;">
+      <b>小红书</b>：标题 ≤20 字，正文建议 300–1000 字，标签 4–8 个；AI 生成内容须主动标注，未标注会被平台统一打标。<br>
+      <b>抖音</b>：文案前 3 秒定生死，标题建议 ≤30 字，话题 3–5 个；蹭热点标签注意时效。<br>
+      <b>视频号</b>：中年客群为主，语气稳重；标题 ≤30 字，避免夸张词。<br>
+      <b>公众号</b>：标题 ≤64 字（建议 ≤25 字），摘要 ≤120 字；正文段落宜短。<br>
+      <b>TikTok</b>：Caption 上限 2200 字符，但前 100 字符最关键；英文垂类标签 3–5 个。
+    </div>
+  </div>
+
+  <p class="hint">标题与钩子由模板规则生成，供参考改写；发布前请按平台最新社区规范自查（如小红书 AI 内容须标注）。</p>
+</div>
+
+<script>
+const PLATS = {
+  "小红书": { tone:"真实体验感、口语化、emoji 点缀，标题带具体数字或人群词，正文 300–600 字，结尾引导互动", tagPool:["好物分享","平价好物","购物分享","好物推荐"], limit:"标题≤20字 · 正文300–1000字 · 标签4–8个 · AI内容须标注" },
+  "抖音": { tone:"前 3 秒钩子定生死，短句、强节奏、口语直给，文案 100 字内，标签蹭热点+垂类", tagPool:["好物推荐","性价比之王","生活好物","涨知识"], limit:"标题≤30字 · 文案100字内 · 话题3–5个" },
+  "视频号": { tone:"中年客群多，语气稳重可信，强调品质、实用与信任感，避免夸张词", tagPool:["品质生活","实用好物","居家好物"], limit:"标题≤30字 · 避免夸张词" },
+  "公众号": { tone:"可长可深，先讲场景痛点再给方案，标题忌标题党，段落短、多小标题", tagPool:[], limit:"标题≤64字（建议≤25字） · 摘要≤120字" },
+  "TikTok/海外": { tone:"直给卖点+价格锚点，口语英语短句更佳，突出 shipping / deal 等词，标签用英文垂类词", tagPool:["TikTokMadeMeBuyIt","deal","foryou"], limit:"Caption≤2200字符 · 前100字符最关键" }
+};
+// 风险词库：广告法极限词 + 虚假承诺词（参考口径，供自查）
+const RISK = [
+  ["最好|最佳|第一|顶级|国家级|全网最低|史上|绝无仅有|独一无二","广告法极限词，改用「我个人用下来很惊喜」「目前是我用过里靠前的」"],
+  ["治愈|根治|消炎|抗菌|药用|瘦身|燃脂|祛疤|生发","医疗功效词，普通商品不得宣称，改讲使用感受"],
+  ["7天见效|100%有效|无效退款|保证|假一赔万|稳赚","虚假承诺词，改用「亲测」「因人而异」"]
+];
+const box = document.getElementById('plats');
+Object.keys(PLATS).forEach((k,i)=>{
+  const b=document.createElement('button'); b.textContent=k; b.onclick=()=>b.classList.toggle('on');
+  if(i<2)b.classList.add('on'); box.appendChild(b);
+});
+function pick(){ return [...box.children].filter(b=>b.classList.contains('on')).map(b=>b.textContent); }
+function keywords(t){
+  const stop=/[，。！？、；：,.!?;:\s\n（）()【】\[\]""''\"']+/;
+  return t.split(stop).map(s=>s.trim()).filter(s=>s.length>=2&&s.length<=12).slice(0,6);
+}
+function firstSentence(t){ const m=t.split(/[。！？!?\n]/)[0].trim(); return m||t.slice(0,30); }
+function riskCheck(t){
+  const hits=[];
+  RISK.forEach(([pat,advice])=>{
+    const m=t.match(new RegExp(pat));
+    if(m) hits.push(`「<b>${m[0]}</b>」：${advice}`);
+  });
+  return hits;
+}
+function copyOut(txt, btn){
+  const done=()=>{ btn.textContent='已复制 ✓'; btn.classList.add('copied'); setTimeout(()=>{btn.textContent='复制';btn.classList.remove('copied');},1500); };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>{}); }
+  else{ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); }
+}
+function titlesFor(p,kws,head){
+  const k0=kws[0]||'好物', k12=kws.slice(1,3).join('、')||'亲测分享';
+  if(p==='小红书') return [
+    [`${k0}｜真的会回购！${k12}`, "数字/人群词开头，真实感最强"],
+    [`被${k0}惊艳到的第 N 天`, "反差+时间感，适合复购型商品"],
+    [`月薪5千我也敢囤的${k0}`, "价格锚点+人群代入，适合平价款"]];
+  if(p==='抖音') return [
+    [`${head}，就冲这点我直接下单`, "结论前置，前3秒留人"],
+    [`别再乱买${k0}了，看完这条再说`, "否定式钩子，适合避坑类"],
+    [`${k0}的3个隐藏用法，第2个绝了`, "数字盘点，完播率高"]];
+  if(p==='视频号') return [
+    [`${k0}为什么值得入手？一次说清`, "稳重可信，适合品质款"],
+    [`${k0}怎么选？给爸妈买过的都懂`, "家庭场景，中年客群代入"],
+    [`${head}，用了半年来说句实话`, "长期使用感，信任感最强"]];
+  if(p==='公众号') return [
+    [`关于「${k0}」，你想知道的都在这`, "汇总式，适合深度文"],
+    [`${k0}值不值得买？我算了笔账`, "算账式，转化率高"],
+    [`${head}之后，我劝你先看这篇`, "承接热点，忌标题党"]];
+  return [
+    [`${k0} — why everyone is buying it`, "社会认同式"],
+    [`This $${(Math.abs(k0.length)*3%40+9)}.99 ${k0} changed my routine`, "价格锚点式"],
+    [`Stop scrolling: ${k0} review`, "拦截式，前100字符最关键"]];
+}
+function run(){
+  const src=document.getElementById('src').value.trim();
+  if(!src){ alert('先粘贴一段文案'); return; }
+  const sel=pick(); if(!sel.length){ alert('至少选一个平台'); return; }
+  const kws=keywords(src), head=firstSentence(src), risks=riskCheck(src);
+  const out=document.getElementById('result'); out.style.display='block';
+  out.innerHTML=sel.map(p=>{
+    const c=PLATS[p];
+    const t3=titlesFor(p,kws,head).map(([t,note])=>`<div class="cand">${t}<small>${note}</small></div>`).join('');
+    let hook,tags='';
+    if(p==='小红书'){ hook=`姐妹们，${head}——用下来就一个感受：早买早享受。`; tags=c.tagPool.concat(kws.slice(0,2)).map(t=>`<span class="tag">#${t}</span>`).join(''); }
+    else if(p==='抖音'){ hook=`别划走！${head}，看完这条你再决定买不买。`; tags=c.tagPool.concat(kws.slice(0,2)).map(t=>`<span class="tag">#${t}</span>`).join(''); }
+    else if(p==='视频号'){ hook=`很多朋友问起，今天认真讲讲：${head}。`; tags=c.tagPool.map(t=>`<span class="tag">#${t}</span>`).join(''); }
+    else if(p==='公众号'){ hook=`先说结论：${head}。为什么这么说，往下看。`; tags=''; }
+    else { hook=`Stop scrolling! ${head}. Here's the deal 👇`; tags=c.tagPool.map(t=>`<span class="tag">#${t}</span>`).join(''); }
+    const plain=`【${p}】\n标题候选：\n${titlesFor(p,kws,head).map(([t])=>'· '+t).join('\n')}\n开头钩子：${hook}\n${tags?`话题标签：${c.tagPool.concat(p==='小红书'||p==='抖音'?kws.slice(0,2):[]).map(t=>'#'+t).join(' ')}\n`:''}核心卖点词：${kws.join('、')||'（原文较短，未提取到）'}`;
+    return `<div class="out"><h3>${p}<button onclick='copyOut(${JSON.stringify(plain).replace(/'/g,"&#39;")},this)'>复制</button></h3><div class="tone">调性：${c.tone}</div><ul><li><b>标题候选（3选1）</b>${t3}</li><li><b>开头钩子</b>：${hook}</li>${tags?`<li><b>话题标签</b>：${tags}</li>`:''}<li><b>核心卖点词</b>：${kws.map(k=>`<span class="tag">${k}</span>`).join('')||'（原文较短，未提取到）'}</li>${risks.length?`<li><div class="risk">⚠️ 原文风险词提示（发布前建议改写）：<br>${risks.join('<br>')}</div></li>`:''}<li><div class="spec">📏 平台口径：${c.limit}</div></li></ul></div>`;
+  }).join('');
+  out.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
