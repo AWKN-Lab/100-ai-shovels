@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toy小工具创意罗盘</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f6f7fb; color:#1f2330; padding:24px 16px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  .card { background:#fff; border-radius:16px; padding:28px 24px; box-shadow:0 4px 20px rgba(31,35,48,.08); margin-bottom:16px; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .sub { color:#6b7280; font-size:14px; line-height:1.6; margin-bottom:20px; }
+  label { display:block; font-size:14px; font-weight:600; margin:16px 0 6px; }
+  input[type=text] { width:100%; padding:10px 12px; border:1px solid #d7dbe6; border-radius:10px; font-size:15px; }
+  input[type=text]:focus { outline:none; border-color:#fb7299; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .chip { background:#fdeef3; color:#c2436b; border:1px solid #f7c9d8; border-radius:999px; padding:5px 12px; font-size:12.5px; cursor:pointer; }
+  .chip:hover { background:#fbdae4; }
+  .q { margin-top:18px; padding:14px; background:#fafbfd; border:1px solid #eef0f6; border-radius:12px; }
+  .q p { font-size:14px; font-weight:600; margin-bottom:10px; }
+  .q label.opt { display:flex; align-items:flex-start; gap:8px; font-size:14px; font-weight:400; margin:8px 0; cursor:pointer; }
+  .q input { margin-top:3px; }
+  button { width:100%; margin-top:22px; padding:13px; border:none; border-radius:12px; background:#fb7299; color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
+  button:active { opacity:.85; }
+  .mini { width:auto; margin-top:8px; padding:8px 16px; font-size:13px; background:#eef2fb; color:#3a56a0; border-radius:8px; }
+  .result { display:none; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:10px; }
+  .green { background:#e6f7ec; color:#0f8a4d; }
+  .yellow { background:#fff6e5; color:#b06f0a; }
+  .red { background:#fdecec; color:#c0392b; }
+  .verdict { font-size:17px; font-weight:700; margin-bottom:12px; line-height:1.5; }
+  ul { padding-left:20px; font-size:14px; line-height:1.8; color:#3a3f4d; }
+  .tip { margin-top:14px; padding:12px 14px; background:#f2f6ff; border-radius:10px; font-size:13px; line-height:1.7; color:#3a56a0; }
+  .copyblk { background:#f7f8fc; border:1px dashed #c9d2e8; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; white-space:pre-wrap; margin-top:8px; }
+  .cp { width:auto; margin-top:8px; padding:8px 16px; font-size:13px; background:#eef2fb; color:#3a56a0; border-radius:8px; }
+  .cases { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .case { background:#fafbfd; border:1px solid #eef0f6; border-radius:10px; padding:10px 12px; }
+  .case b { display:block; font-size:13.5px; margin-bottom:3px; }
+  .case span { font-size:11.5px; color:#8a93a6; line-height:1.5; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .stat { background:#fff7f9; border:1px solid #f7d4e0; border-radius:10px; padding:10px 12px; }
+  .stat b { display:block; font-size:16px; color:#c2436b; }
+  .stat span { font-size:11.5px; color:#a08a93; line-height:1.5; }
+  .foot { text-align:center; font-size:12px; color:#9aa1b0; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🧭 Toy小工具创意罗盘</h1>
+    <p class="sub">想往B站Toy发一个小工具/小玩具？回答4个问题，先判断这个点子值不值得动手，再告诉你第一版该砍成什么样，顺手生成给 AI 的初版开发提示词和发布文案。纯本地运行。</p>
+
+    <label>你的创意叫什么、一句话怎么介绍它？</label>
+    <input type="text" id="idea" placeholder="例：考研单词射击小游戏 / 文件格式在线转换器">
+    <div class="chips" id="chips"></div>
+
+    <div class="q">
+      <p>1️⃣ 别人听一句话就能明白怎么玩/怎么用吗？</p>
+      <label class="opt"><input type="radio" name="q1" value="2">能，一句话就懂</label>
+      <label class="opt"><input type="radio" name="q1" value="1">大概能，但要补充解释</label>
+      <label class="opt"><input type="radio" name="q1" value="0">说不清，得演示半天</label>
+    </div>
+
+    <div class="q">
+      <p>2️⃣ 打开就能玩/用，不依赖注册登录和服务器吗？</p>
+      <label class="opt"><input type="radio" name="q2" value="2">是，纯前端打开即用</label>
+      <label class="opt"><input type="radio" name="q2" value="1">部分需要（如云存档）</label>
+      <label class="opt"><input type="radio" name="q2" value="0">必须登录/后端才能跑</label>
+    </div>
+
+    <div class="q">
+      <p>3️⃣ 借助AI写代码，你3天内能做出能跑的初版吗？</p>
+      <label class="opt"><input type="radio" name="q3" value="2">能，核心功能一个页面就装下</label>
+      <label class="opt"><input type="radio" name="q3" value="1">要一周左右</label>
+      <label class="opt"><input type="radio" name="q3" value="0">一个月起步</label>
+    </div>
+
+    <div class="q">
+      <p>4️⃣ 用完的结果，值得用户截图发视频或动态吗？</p>
+      <label class="opt"><input type="radio" name="q4" value="2">有天然晒点（测试结果/排名/整活画面）</label>
+      <label class="opt"><input type="radio" name="q4" value="1">勉强能晒</label>
+      <label class="opt"><input type="radio" name="q4" value="0">纯自用，没啥可晒</label>
+    </div>
+
+    <button onclick="judge()">🔍 给我判定</button>
+  </div>
+
+  <div class="card result" id="result">
+    <span class="badge" id="badge"></span>
+    <p class="verdict" id="verdict"></p>
+    <ul id="advice"></ul>
+    <div class="tip" id="tip"></div>
+    <label style="margin-top:18px;">🤖 给 AI 的初版开发提示词（复制去用）</label>
+    <div class="copyblk" id="promptBlk"></div>
+    <button class="cp" onclick="cp('promptBlk',this)">复制提示词</button>
+    <label style="margin-top:14px;">📣 发布文案（视频标题 + 简介，可再改）</label>
+    <div class="copyblk" id="postBlk"></div>
+    <button class="cp" onclick="cp('postBlk',this)">复制发布文案</button>
+  </div>
+
+  <div class="card">
+    <label>🏆 跑通案例参照（别用技术复杂度衡量自己）</label>
+    <div class="cases">
+      <div class="case"><b>Windows 模拟器</b><span>14岁UP主，播放破 400 万，一个月涨粉 40 多万，带起「万物装进B站」接力</span></div>
+      <div class="case"><b>《土豆史诗》</b><span>16岁高中生，AI 花 10 小时出初版，靠反馈迭代，累计游玩超 450 万次</span></div>
+      <div class="case"><b>线上游戏库</b><span>UP主把站内分散作品汇成一库，两个月从零涨到 30 多万粉</span></div>
+      <div class="case"><b>独立游戏小样</b><span>无代码基础，按评论迭代 170+ 版本，600 多万人次游玩，粉丝翻四倍</span></div>
+    </div>
+    <label style="margin-top:16px;">📊 Toy 平台数据（2026-12 口径）</label>
+    <div class="stats">
+      <div class="stat"><b>2 亿+</b><span>累计体验量（公测后），月活千万量级</span></div>
+      <div class="stat"><b>近 1.5 万件</b><span>作品数，每周新增超 2000 件</span></div>
+      <div class="stat"><b>千粉</b><span>UP主申请即可开通发布权限，作品挂视频详情页</span></div>
+      <div class="stat"><b>高度不均</b><span>2 亿体验摊到 1.5 万件作品，长尾作品常停在几千次——当冷启动渠道，别当风口</span></div>
+    </div>
+  </div>
+
+  <p class="foot">判定仅供选题参考 · 依据B站Toy公开报道中跑通案例的共同特征整理</p>
+</div>
+
+<script>
+var IDEAS = [
+  ['「万物装进B站」模拟器', '把一个熟悉的软件/网站做成网页模拟器，套娃式循环'],
+  ['性格/职业测试', '答几道题出一张可晒的结果卡，一句话就能说清'],
+  ['像素小游戏', '一个核心动作玩到底，先发出去再按评论迭代'],
+  ['文件格式转换器', '拖进去就能转，纯前端不上传，解决一个具体麻烦'],
+  ['整活计算器', '输入名字/日期出一张整活报告，天然晒点'],
+  ['学习打卡小工具', '服务一类人的一种时刻，结果值得截图发动态']
+];
+var chipBox=document.getElementById('chips');
+IDEAS.forEach(function(it){
+  var s=document.createElement('span'); s.className='chip'; s.textContent=it[0];
+  s.onclick=function(){ document.getElementById('idea').value=it[0]+'：'+it[1]; };
+  chipBox.appendChild(s);
+});
+function judge(){
+  var idea = document.getElementById('idea').value.trim();
+  var names = ['q1','q2','q3','q4'], total = 0, answered = true;
+  for (var i=0;i<4;i++){
+    var v = document.querySelector('input[name="'+names[i]+'"]:checked');
+    if(!v){ answered=false; break; }
+    total += parseInt(v.value);
+  }
+  if(!answered || !idea){ alert('请填写创意并回答全部4个问题'); return; }
+
+  var badge=document.getElementById('badge'), verdict=document.getElementById('verdict'), ul=document.getElementById('advice'), tip=document.getElementById('tip');
+  var items=[];
+  ul.innerHTML=''; document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+
+  if(total>=7){
+    badge.className='badge green'; badge.textContent='绿灯 · 值得马上动手';
+    verdict.textContent='《'+idea+'》具备跑通案例的主要特征，建议本周就出初版。';
+    items=['第一版只留一个核心动作：能玩/能用就行，粗糙不丢人，跑通案例都是先发出去再迭代；','标题和封面按"一句话说清"来写，别让用户猜；','发布后把视频/动态绑定作品，评论区反馈就是你的迭代清单。'];
+    tip.innerHTML='💡 冷启动参考：Toy上跑得好的作品，很多是"视频引流+作品承接"的组合——先发一条展示视频，作品挂在视频详情页，看完顺手就能点开玩。';
+  }else if(total>=4){
+    badge.className='badge yellow'; badge.textContent='黄灯 · 砍小了再上';
+    verdict.textContent='《'+idea+'》方向可行，但当前盘子太大，先砍到3天内能做完的最小版本。';
+    items=['把"以后可以加"的功能全部列出来，第一版一个都不做；','如果需要登录/后端（问题2得分低），先改成纯本地版本，云功能等有人玩了再说；','如果一句话说不清（问题1得分低），试着把场景收窄：服务一类人的一种时刻，而不是所有人；','如果3天做不完（问题3得分低），把核心玩法减到只剩一个动作。'];
+    tip.innerHTML='💡 记住对照：跑出450万游玩的《土豆史诗》，初版是一个高中生用AI花10小时做的像素小游戏——先有初版，才有后面的170多个迭代版本。';
+  }else{
+    badge.className='badge red'; badge.textContent='红灯 · 先别写代码';
+    verdict.textContent='《'+idea+'》暂时不建议直接开发，先低成本验证有没有人要。';
+    items=['先发一条"我想做这么个东西，你们要吗"的视频或动态，看互动再决定；','或者做一个最丑的手工版（哪怕用纸/表格模拟），发给5个目标用户试；','如果连晒点都没有（问题4得分低），想想它到底帮谁省了什么事——纯自用工具不必做成作品。'];
+    tip.innerHTML='💡 平台数据也提醒：作品平均体验量分布高度不均，大量长尾作品浏览停在几千次。"被看见"靠的是创意和渠道，不是代码量。';
+  }
+  items.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
+
+  document.getElementById('promptBlk').textContent =
+'请帮我做一个单文件 HTML 网页小工具，要求：\n'+
+'1. 点子：《'+idea+'》\n'+
+'2. 第一版只保留一个核心功能，打开即用，不需要登录、不依赖后端；\n'+
+'3. 纯前端实现（HTML+CSS+JS 单文件），手机和电脑都能打开；\n'+
+'4. 界面简洁，有明确的「再来一次/重置」入口；\n'+
+'5. 结果页要适合截图分享（自带一个可复制的总结或好看的展示卡）；\n'+
+'6. 先给我最简可玩版本，别加多余功能，我后面会按用户反馈迭代。';
+
+  document.getElementById('postBlk').textContent =
+'视频标题：《我做了个「'+idea.split('：')[0]+'」，点开就能玩》\n'+
+'简介：一个打开即用的网页小玩具，不用下载不用注册，视频下方就能玩。\n'+
+'做了 X 天，评论区就是我的迭代清单——想要什么功能，直接说。';
+}
+function cp(id,btn){
+  var t=document.getElementById(id).innerText;
+  var restore=btn.textContent;
+  var done=function(){ btn.textContent='已复制 ✓'; setTimeout(function(){ btn.textContent=restore; },1500); };
+  if(navigator.clipboard){ navigator.clipboard.writeText(t).then(done).catch(fallback); } else fallback();
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+}
+</script>
+</body>
+</html>
