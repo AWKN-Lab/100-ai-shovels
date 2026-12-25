@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI萌宠角色设定生成器</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#fff8f3; color:#2b2320; padding:24px 16px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  .card { background:#fff; border-radius:16px; padding:28px 24px; box-shadow:0 4px 20px rgba(43,35,32,.08); margin-bottom:16px; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .sub { color:#8a7a70; font-size:14px; line-height:1.6; margin-bottom:18px; }
+  label { display:block; font-size:14px; font-weight:600; margin:14px 0 6px; }
+  input[type=text], select { width:100%; padding:10px 12px; border:1px solid #e3d5c8; border-radius:10px; font-size:15px; background:#fffdfb; }
+  input[type=text]:focus { outline:none; border-color:#f59e0b; }
+  .hint { font-size:12px; color:#a09287; margin-top:4px; }
+  button { width:100%; margin-top:20px; padding:13px; border:none; border-radius:12px; background:#f59e0b; color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
+  button:active { opacity:.85; }
+  .btn2 { background:#fff; color:#b45309; border:1px solid #f3e3c8; margin-top:10px; font-size:14px; padding:11px; }
+  .result { display:none; }
+  .rolecard { background:#fffaf2; border:1px solid #f3e3c8; border-radius:12px; padding:16px; margin-bottom:14px; }
+  .rolecard h3 { font-size:16px; margin-bottom:8px; color:#b45309; }
+  .rolecard p { font-size:14px; line-height:1.7; margin:4px 0; }
+  .ep { background:#fdf6ec; border-radius:10px; padding:12px 14px; margin:8px 0; font-size:14px; line-height:1.7; }
+  .ep b { color:#b45309; }
+  .panel { background:linear-gradient(135deg,#fff7ed,#fef3c7); border:1px solid #fde68a; border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+  .panel h3 { font-size:14px; color:#92400e; margin-bottom:10px; letter-spacing:1px; }
+  .panel .row { display:flex; justify-content:space-between; font-size:13px; line-height:1.9; }
+  .panel .row span:first-child { color:#78716c; }
+  .panel .row span:last-child { font-weight:600; color:#92400e; text-align:right; }
+  .panel .src { font-size:11px; color:#b8aa9e; margin-top:8px; line-height:1.6; }
+  .copybox { background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.7; color:#334155; white-space:pre-wrap; margin:8px 0; }
+  .warn { margin-top:14px; padding:12px 14px; background:#fef2f2; border-radius:10px; font-size:13px; line-height:1.7; color:#b91c1c; }
+  ul { padding-left:20px; font-size:14px; line-height:1.8; color:#4a3f38; }
+  .tip { display:none; margin-top:8px; font-size:13px; color:#16a34a; text-align:center; }
+  .foot { text-align:center; font-size:12px; color:#b8aa9e; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🐾 AI萌宠角色设定生成器</h1>
+    <p class="sub">AI萌宠账号跑出来的共同点：不是宠物多可爱，而是角色立得住。填三个设定，帮你生成一张角色卡、前三集剧情钩子、AI视频提示词和发布文案——照着这个框架先发10条再谈变现。</p>
+
+    <label>主角是什么动物？</label>
+    <select id="animal">
+      <option>橘猫</option><option>柯基</option><option>布偶猫</option><option>柴犬</option>
+      <option>小土狗</option><option>鹦鹉</option><option>兔子</option><option>小狐狸</option>
+    </select>
+
+    <label>它最招人喜欢（也最添麻烦）的人性缺点是什么？</label>
+    <input type="text" id="flaw" placeholder="例：爱面子死不认错 / 一到周一就装病 / 抠门到极致">
+    <p class="hint">跑通案例的公式：观众追的是固定角色的人性缺点，不是画面多精致。</p>
+
+    <label>谁总在替它收拾场面？</label>
+    <input type="text" id="counter" placeholder="例：毒舌猫闺蜜 / 操心的柴犬室友 / 冷静的鹦鹉同事">
+
+    <label>它们反复上演的人类日常场景是什么？</label>
+    <input type="text" id="scene" placeholder="例：合租打工 / 摆摊创业 / 相亲催婚 / 逛商场">
+
+    <button onclick="gen()">🎬 生成角色卡和前三集</button>
+  </div>
+
+  <div class="card result" id="result">
+    <div class="panel">
+      <h3>📊 AI萌宠赛道数据面板</h3>
+      <div class="row"><span>抖音「AI萌宠」话题播放量</span><span>36.8 亿次</span></div>
+      <div class="row"><span>参与创作的账号</span><span>19.1 万人</span></div>
+      <div class="row"><span>视频单秒生成成本</span><span>约 0.5 元</span></div>
+      <div class="row"><span>头部达人单条植入报价（粉丝近30万）</span><span>6.2 万元</span></div>
+      <div class="row"><span>头部达人定制视频报价</span><span>12.4 万元</span></div>
+      <div class="row"><span>有博主单月播放量激励</span><span>5.66 万元</span></div>
+      <div class="row"><span>涨粉后单条制作成本</span><span>500-1000 元 / 约3天业余时间</span></div>
+      <div class="src">数据来自公开报道（2026年口径）：抖音话题数据、MCN披露报价与博主自述；「月入50万」至今只停留在网络传言层面，未获证实。</div>
+    </div>
+
+    <div class="rolecard">
+      <h3 id="rname"></h3>
+      <p id="rset"></p>
+      <p id="rcatch"></p>
+      <p id="rconf"></p>
+      <p id="rmotto"></p>
+    </div>
+    <div id="eps"></div>
+
+    <p style="font-weight:600;font-size:14px;margin:14px 0 6px;">AI视频提示词（复制给视频生成工具）</p>
+    <div class="copybox" id="prompt"></div>
+    <button class="btn2" onclick="copyText('prompt', this)">📋 复制提示词</button>
+
+    <p style="font-weight:600;font-size:14px;margin:14px 0 6px;">第1集发布文案（复制即用）</p>
+    <div class="copybox" id="post"></div>
+    <button class="btn2" onclick="copyText('post', this)">📋 复制发布文案</button>
+
+    <p style="font-weight:600;font-size:14px;margin:14px 0 6px;">更新节奏建议</p>
+    <ul>
+      <li>先发10条再谈变现：前期别急着接商单，账号标签稳了商单才会升级。</li>
+      <li>新手最忌一上来就接低价杂类商单，账号标签会乱。</li>
+      <li>工作日每天3-4小时业余投入即可支撑日更或隔日更，别一上来就全职重仓。</li>
+      <li>每集结尾留一个"下一集"的钩子，观众追的是连续性——头部IP全是连续剧、全是固定角色。</li>
+      <li>保留提示词、参数和修改记录，既是迭代资产，也是维权证据。</li>
+    </ul>
+    <div class="warn">⚠️ 合规三条：发布时按平台要求做AI生成内容标识（显式+隐式）；不挪用他人宠物形象、声音和现成IP画面；AI生成内容能否算作品看独创性，创作记录留好。</div>
+    <div class="tip" id="copyTip"></div>
+  </div>
+
+  <p class="foot">生成结果供创作参考 · 框架依据公开报道中跑通案例的共同设定整理</p>
+</div>
+
+<script>
+function mottoFor(animal){
+  var m={'橘猫':'「这单我请，钱包你付。」','柯基':'「腿短，志不短。」','布偶猫':'「颜值即正义，账单即现实。」','柴犬':'「笑一笑，麻烦跑不掉。」','小土狗':'「土狗也有大梦想。」','鹦鹉':'「我什么都说，除了真话。」','兔子':'「胆小，但嘴硬。」','小狐狸':'「聪明反被聪明误，误了再算。」'};
+  return m[animal]||'「下一集，接着犯。」';
+}
+function gen(){
+  var animal=document.getElementById('animal').value;
+  var flaw=document.getElementById('flaw').value.trim();
+  var counter=document.getElementById('counter').value.trim();
+  var scene=document.getElementById('scene').value.trim();
+  if(!flaw||!counter||!scene){ alert('请把三个设定都填上'); return; }
+
+  document.getElementById('rname').textContent = '角色卡：'+animal+'「'+flaw.slice(0,6)+'」担当';
+  document.getElementById('rset').innerHTML = '<b>人设一句话：</b>一只'+animal+'，'+flaw+'，在「'+scene+'」里反复栽跟头。';
+  document.getElementById('rcatch').innerHTML = '<b>固定关系：</b>'+counter+'永远在替它收拾场面——观众看的不是它赢，是这对搭档怎么收场。';
+  document.getElementById('rconf').innerHTML = '<b>冲突模式（可无限复用）：</b>'+flaw+' → 惹出麻烦 → '+counter+'被迫救场 → 下一集接着犯。';
+  document.getElementById('rmotto').innerHTML = '<b>口头禅：</b>'+mottoFor(animal);
+
+  var eps=[
+    '<b>第1集 · 立人设：</b>'+scene+'的第一个日常，'+flaw+'第一次闯祸，'+counter+'第一次救场。结尾留一句它的口头禅。',
+    '<b>第2集 · 升级冲突：</b>同样的'+scene+'，这次'+flaw+'把麻烦惹大了些，'+counter+'差点救不回来——观众第一次怀疑这对搭档。',
+    '<b>第3集 · 留钩子：</b>麻烦看似解决，结尾埋一个新麻烦的影子，让评论区开始猜"下一集怎么办"。'
+  ];
+  var box=document.getElementById('eps'); box.innerHTML='';
+  eps.forEach(function(t){ var d=document.createElement('div'); d.className='ep'; d.innerHTML=t; box.appendChild(d); });
+
+  document.getElementById('prompt').textContent =
+    'AI萌宠短视频提示词（角色：'+animal+'）\n'+
+    '主体：一只拟人化的'+animal+'，性格特点是「'+flaw+'」；固定配角：'+counter+'。\n'+
+    '场景：'+scene+'的人类日常，室内暖光或生活化实景。\n'+
+    '风格：写实毛绒质感、电影感浅景深、微表情丰富；角色外观、毛色、配饰每集保持完全一致。\n'+
+    '镜头：每集3-5个镜头，每个2-4秒；开场3秒内出现冲突点，结尾定格在下一集的悬念画面。\n'+
+    '连贯性要求：固定开场镜头语言、固定背景音乐风格、固定口头禅字幕样式，让观众一眼认出这是同一部连续剧。';
+
+  document.getElementById('post').textContent =
+    '【文案】'+scene+'第1集：一只'+animal+'的体面，碎在了开场30秒。\n'+
+    '它'+flaw+'，'+counter+'替它收拾了整整一集的烂摊子。\n'+
+    '评论区猜猜：下一集它还敢吗？\n'+
+    '【话题】#AI萌宠 #'+animal+' #'+scene.slice(0,6)+' #AI动画 #连续剧更新中\n'+
+    '【发布提醒】勾选平台「AI生成内容」标识后再发布。';
+
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function showTip(text, ok){
+  var tip=document.getElementById('copyTip');
+  tip.textContent=text;
+  tip.style.color=ok?'#16a34a':'#b45309';
+  tip.style.display='block';
+  setTimeout(function(){ tip.style.display='none'; }, 2500);
+}
+function copyText(id, btn){
+  var text=document.getElementById(id).textContent;
+  var done=function(){ if(btn){ var old=btn.textContent; btn.textContent='✅ 已复制'; setTimeout(function(){ btn.textContent=old; },2000);} showTip('已复制，去粘贴即可', true); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+  } else { fallbackCopy(text, done); }
+}
+function fallbackCopy(text, done){
+  var ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){ showTip('复制未成功，请长按文本手动复制', false); }
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
