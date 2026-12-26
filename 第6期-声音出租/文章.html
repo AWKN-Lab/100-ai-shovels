@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="background-color:#10151f;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第6期·声音出租给AI·公众号成稿</title>
+</head>
+<body data-visualization-style="general-editorial" style="margin:0;background-color:#10151f;color:#e8ecf2;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+
+<!-- 设计判断：锚点=录音棚的深蓝黑与声波青；主色相取自录音棚暗房与监听音箱的冷蓝。页面底色 #10151f（暗房），成稿卡片为公众号白底。编辑标记为声波短竖线。 -->
+
+<div style="max-width:640px;margin:0 auto;padding:20px 16px 48px;">
+  <!-- 操作区（不属于正文，不会被复制） -->
+  <div style="background:#1a2230;border:1px solid #2a3548;border-radius:10px;padding:18px 16px;margin-bottom:20px;">
+    <div style="font-size:13px;letter-spacing:2px;color:#7fa8c9;margin-bottom:8px;">公众号成稿 · 第 6 期</div>
+    <div style="font-size:15px;line-height:1.6;color:#c9d4e3;margin-bottom:14px;">点下面按钮复制全文 → 打开公众号后台新建图文 → 正文区粘贴，微调封面即可发布。图片若粘贴失败：在下方长按（手机）或右键（电脑）另存图片，到草稿箱手动插入原位。</div>
+    <button id="copyBtn" onclick="copyArticle()" style="width:100%;padding:14px 0;font-size:17px;font-weight:600;color:#0d1420;background:#6fc3e8;border:none;border-radius:8px;cursor:pointer;">一键复制全文</button>
+    <div id="copyTip" style="display:none;margin-top:10px;font-size:14px;color:#8fd3a8;text-align:center;"></div>
+  </div>
+
+  <!-- 正文（复制区域，全部内联样式，适配公众号编辑器） -->
+  <div id="article" style="background:#ffffff;color:#2b2b2b;border-radius:10px;padding:26px 20px 30px;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+
+    <section style="text-align:center;margin-bottom:18px;">
+      <p style="margin:0 0 10px;font-size:13px;letter-spacing:3px;color:#4a7a9b;">用 AI 重做 100 个小生意 · 第 6 个</p>
+      <h1 style="margin:0;font-size:22px;line-height:1.4;color:#16222e;">录音一天，月入 4500 美元：把声音租给 AI 的人，凭什么？</h1>
+    </section>
+
+    <div data-image-unit data-image-state="available" style="margin:0 0 22px;">
+      <div data-image-region style="margin:0;">
+        <img src="images/voice-mic-popfilter.jpg" alt="录音棚里的专业电容麦克风与防喷罩" style="display:block;width:100%;height:auto;border-radius:4px;">
+      </div>
+      <p style="margin:6px 0 0;font-size:12px;color:#9aa3ad;text-align:center;">录音一天，之后的声音收入近乎全自动（图源网络素材）</p>
+    </div>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">35 岁的美国配音演员维多利亚·林恩·卡罗尔（Victoria Lynn Carroll），今年早些时候把自己关进一间做过声学处理的房间，对着麦克风像日常聊天一样自言自语了几个小时。她在训练两个自己的 AI 声音模型，每个大概花一天。现在，这两个模型每月给她带来超过 4500 美元收入，而她在这上面花的时间是零。她给这件事起了个说法："AI 夺走工作机会，讽刺的是，付我钱的也是 AI。"</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">这不是又一个"AI 暴富神话"。卡罗尔有 10 年全职配音经验，她也直说：外行人来做，"可能每月只赚 100 美元"。但 100 美元也好，4500 美元也好，这门生意背后有一个共同的转变值得讲清楚：<strong style="color:#16222e;">声音，第一次从"按单卖的耗材"，变成了"能反复收租的资产"。</strong></p>
+
+    <section style="margin:28px 0 18px;padding-left:12px;border-left:3px solid #4a7a9b;">
+      <h2 style="margin:0;font-size:19px;line-height:1.4;color:#16222e;">这门生意原来怎么赚钱</h2>
+    </section>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">配音行业的老规矩是录一次卖一次。给有声书录一章、给广告配一条、给游戏配一个角色，按项目或按小时收费，交付完，这单就结束了——你的声音不会在你睡觉时继续赚钱。而 AI 配音正在从另一头挤压这个市场：真人配音按小时收 30 到 80 元，机器生成的语音折算下来每万字只要 7 元左右（行业实测口径，仅供参考）。工作机会肉眼可见地变少，卡罗尔自己说，"过去几年，我接到的活儿明显在减少"。</p>
+
+    <section style="margin:28px 0 18px;padding-left:12px;border-left:3px solid #4a7a9b;">
+      <h2 style="margin:0;font-size:19px;line-height:1.4;color:#16222e;">AI 动了哪个环节</h2>
+    </section>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">AI 改的不是"录得更快"，而是把"卖时间"变成了"卖资产"。流程变成：录大约 2 小时干净的人声 → 做成专业声音克隆 → 挂进声音市场 → 别人每用一次，你分一次钱。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">这不是理论。ElevenLabs 官方数据：2025 年 11 月，其声音市场创作者累计分成 1100 万美元；6 个月后翻倍，超过 2200 万美元，已有 10400 多名创作者拿到收入。卡罗尔的两个模型走的就是这条路：每次有人用搭载她声音的 AI 应用提问，她就自动拿一笔佣金。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">把 2200 万除以 10400，人均约 2100 美元——但这是历史累计，不是月收入，平台也没公布分布。真实图景更接近：头部如卡罗尔月入 4500 美元，普通参与者月入百美元上下，新上架的声音常常挂零。声音越有辨识度、越被反复使用，这份"租金"才越像样。</p>
+
+    <div data-image-unit data-image-state="available" style="margin:0 0 22px;">
+      <div data-image-region style="margin:0;">
+        <img src="images/voice-actor-recording.jpg" alt="配音演员在录音室对着麦克风工作" style="display:block;width:100%;height:auto;border-radius:4px;">
+      </div>
+      <p style="margin:6px 0 0;font-size:12px;color:#9aa3ad;text-align:center;">录一次卖一次的时代，声音是耗材（图源网络素材）</p>
+    </div>
+
+    <section style="margin:28px 0 18px;padding-left:12px;border-left:3px solid #4a7a9b;">
+      <h2 style="margin:0;font-size:19px;line-height:1.4;color:#16222e;">合同才是生死线</h2>
+    </section>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">这门生意最大的坑不在录音，在合同。卡罗尔五年前吃过一次大亏：她把声音永久卖给一家大科技公司，"自以为拿到了一笔巨款"。结果呢？相对于声音被使用的频率，报酬几乎可以忽略；声音铺得太广，客户听到她的真人配音反而质问："你不是真人，你就是那个 AI。"她只能发露脸视频自证清白。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">现在她的规矩只有几条，但条条保命：绝不永久买断——她拒过六位数的永久买断报价，原话是"那 10 万美元补不上未来五年被复制声音吃掉的损失"；每次只签几年授权；合同写明授权期满后，AI 模仿她声音相似度达 70% 要承担法律责任；声音不留在数据库里被继续训练。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">国内的法律红线更清楚。《民法典》第 1023 条：自然人声音参照肖像权保护。2024 年 4 月，北京互联网法院判了全国首例 AI 声音侵权案：配音演员殷某的声音被未经授权 AI 化，做成产品全网售卖，相关 AI 配音作品播放量超 32 亿次，判赔 25 万元。2026 年 9 月，上海一中院二审维持原判：配音演员王女士的声音被 AI 合成用于商业推广，判赔 5 万元——法院说得明白：未经同意，用声音训练出能识别这个人的合成人声，就是侵权。</p>
+
+    <blockquote style="margin:0 0 18px;padding:14px 16px;background:#f2f6f9;border-left:3px solid #4a7a9b;font-size:15px;line-height:1.7;color:#3d4a56;">一句话：你授权出去的是什么、用多久、到期后怎么办，每一条都值钱。</blockquote>
+
+    <section style="margin:28px 0 18px;padding-left:12px;border-left:3px solid #4a7a9b;">
+      <h2 style="margin:0;font-size:19px;line-height:1.4;color:#16222e;">普通人怎么起步</h2>
+    </section>
+
+    <p style="margin:0 0 12px;font-size:16px;line-height:1.75;color:#2b2b2b;">1. 录音：安静房间加一支麦克风就行，30 分钟起步，2 小时最好，唯一要求是干净——口头禅和"呃啊"都会进模型。</p>
+    <p style="margin:0 0 12px;font-size:16px;line-height:1.75;color:#2b2b2b;">2. 克隆上架：以 ElevenLabs 为例，Creator 套餐 22 美元/月，上传录音、完成声纹验证后挂进声音市场，写清语言、口音和适合的场景，选好通知期（最长 2 年，通知期越长单价越高）。</p>
+    <p style="margin:0 0 12px;font-size:16px;line-height:1.75;color:#2b2b2b;">3. 收款：分成走 Stripe Connect，满 10 美元自动打款——注意，Stripe 不支持中国大陆个人开户，动手前先确认收款通道。</p>
+    <p style="margin:0 0 12px;font-size:16px;line-height:1.75;color:#2b2b2b;">4. 国内替代：喜马拉雅、番茄小说接有声书，魔音工坊、剪映接 AI 配音单，赚的是单次的钱，不是分成的钱。</p>
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">5. 底线：不克隆别人的声音，不签永久买断，合同逐条读。</p>
+
+    <div data-image-unit data-image-state="available" style="margin:0 0 22px;">
+      <div data-image-region style="margin:0;">
+        <img src="images/voice-hero-mic.jpg" alt="录音棚中的大振膜电容麦克风" style="display:block;width:100%;height:auto;border-radius:4px;">
+      </div>
+      <p style="margin:6px 0 0;font-size:12px;color:#9aa3ad;text-align:center;">录完只是开始，合同里少写一句，后面可能要用几年还（图源网络素材）</p>
+    </div>
+
+    <section style="margin:28px 0 18px;padding-left:12px;border-left:3px solid #4a7a9b;">
+      <h2 style="margin:0;font-size:19px;line-height:1.4;color:#16222e;">最后留一个细节</h2>
+    </section>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">卡罗尔被问到现在还怕不怕 AI 时说，她仍然怕，"但在某个节点上，我决定接受正在发生的现实"。毕竟 AI 语音早就铺天盖地了——"以前常有人给我发配着 AI 旁白的视频，我就想，为什么那条视频里赚 15 美分的人不是我？于是我决定把声音授权出去，后面的故事大家都知道了。"</p>
+
+    <p style="margin:0 0 22px;font-size:16px;line-height:1.75;color:#2b2b2b;">AI 抢走她的活，也给她发了新饭碗。区别只在于：这一次，她把合同读完了才签字。</p>
+
+    <section style="margin-top:26px;padding-top:16px;border-top:1px solid #e3e8ee;">
+      <p style="margin:0 0 8px;font-size:13px;letter-spacing:2px;color:#8a949f;">来源</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">Carroll 案例与报价细节：Fortune（2026-12-01）；财富中文网编译（2026-12-04）</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">ElevenLabs 创作者分成与声音市场规则：ElevenLabs 官方博客（2026-05-22 发布，2026-11-03 更新）及帮助中心文档</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">北京互联网法院 AI 声音侵权案：托克托县检察院普法（2026-05-28）</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">上海一中院声音侵权案：中国法院网（2026-11-05）；河北网信网转载（2026-11-18）</p>
+      <p style="margin:0;font-size:13px;line-height:1.7;color:#8a949f;">AI 配音成本与国内接单行情：行业实测文章口径（2026-12），仅供参考</p>
+    </section>
+
+  </div>
+</div>
+
+<script>
+function showTip(text, ok) {
+  var tip = document.getElementById('copyTip');
+  tip.textContent = text;
+  tip.style.color = ok ? '#8fd3a8' : '#e8b26f';
+  tip.style.display = 'block';
+}
+async function copyArticle() {
+  var node = document.getElementById('article');
+  var html = node.innerHTML;
+  var plain = node.innerText;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], {type: 'text/html'}),
+        'text/plain': new Blob([plain], {type: 'text/plain'})
+      })]);
+      showTip('已复制富文本，去公众号后台粘贴即可', true);
+      return;
+    }
+    throw new Error('no clipboard api');
+  } catch (e) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      var ok = document.execCommand('copy');
+      sel.removeAllRanges();
+      if (ok) { showTip('已复制（兼容模式），去公众号后台粘贴即可', true); return; }
+      throw new Error('execCommand failed');
+    } catch (e2) {
+      showTip('复制未成功：请长按正文手动全选复制', false);
+    }
+  }
+}
+</script>
+</body>
+</html>
