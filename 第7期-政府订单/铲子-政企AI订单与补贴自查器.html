@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="background-color:#f6f8f7;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>政企AI订单与补贴自查器</title>
+</head>
+<body data-visualization-style="finance-business" style="margin:0;background-color:#f6f8f7;color:#2f3a34;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:20px 16px 48px;">
+
+  <div style="background:#ffffff;border:1px solid #d8e5df;border-radius:10px;padding:20px 18px;margin-bottom:16px;">
+    <div style="font-size:13px;letter-spacing:2px;color:#1e6e54;margin-bottom:6px;">用 AI 重做 100 个小生意 · 第 7 把铲子</div>
+    <h1 style="margin:0 0 8px;font-size:22px;line-height:1.4;color:#16211c;">政企 AI 订单与补贴自查器</h1>
+    <p style="margin:0;font-size:14px;line-height:1.7;color:#5f6f67;">选城市、选主体形态，查你能领的补贴、订单入口和入驻条件。数据来自本轮已核实的公开政策与报道（来源见页尾）；没有查到政策的城市会直说"暂未查到"，不硬填。</p>
+  </div>
+
+  <!-- 选择区 -->
+  <div style="background:#ffffff;border:1px solid #d8e5df;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:15px;font-weight:600;color:#16211c;margin-bottom:10px;">① 你的情况</div>
+    <label style="display:block;font-size:14px;color:#5f6f67;margin-bottom:6px;">所在城市 / 政策区</label>
+    <select id="city" onchange="render()" style="width:100%;box-sizing:border-box;padding:12px;font-size:15px;border:1px solid #c8d8d0;border-radius:8px;background:#fff;color:#2b2b2b;">
+      <option value="zjk">河北张家口（政策最全）</option>
+      <option value="hd">河北邯郸（经开π）</option>
+      <option value="wz">浙江温州（企鹅微单）</option>
+      <option value="sh">上海浦东 / 张江</option>
+      <option value="other">其他城市</option>
+    </select>
+    <label style="display:block;font-size:14px;color:#5f6f67;margin:12px 0 6px;">主体形态</label>
+    <select id="entity" onchange="render()" style="width:100%;box-sizing:border-box;padding:12px;font-size:15px;border:1px solid #c8d8d0;border-radius:8px;background:#fff;color:#2b2b2b;">
+      <option value="none">还没注册</option>
+      <option value="geti">个体户</option>
+      <option value="opc">一人公司（已注册）</option>
+      <option value="small">小微企业</option>
+    </select>
+    <label style="display:block;font-size:14px;color:#5f6f67;margin:12px 0 6px;">预计每年算力 / 数据支出（万元，选填）</label>
+    <input id="spend" type="number" min="0" step="0.1" placeholder="例如 3" oninput="render()" style="width:100%;box-sizing:border-box;padding:12px;font-size:15px;border:1px solid #c8d8d0;border-radius:8px;color:#2b2b2b;">
+  </div>
+
+  <!-- 输出区 -->
+  <div id="out"></div>
+
+  <!-- 自查清单 -->
+  <div style="background:#ffffff;border:1px solid #d8e5df;border-radius:10px;padding:18px 16px;margin-top:16px;">
+    <div style="font-size:15px;font-weight:600;color:#16211c;margin-bottom:4px;">③ 入驻条件自查清单</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:10px;">以张家口市级 OPC 社区口径整理，勾满越多，能领的越多。</div>
+    <div id="checklist"></div>
+    <div id="checkBar" style="margin-top:10px;font-size:14px;color:#1e6e54;font-weight:600;"></div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d8e5df;border-radius:10px;padding:16px;margin-top:16px;">
+    <p style="margin:0 0 6px;font-size:13px;letter-spacing:2px;color:#8a949f;">来源与口径</p>
+    <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">张家口政策：市政府办公室《张家口市支持人工智能 OPC 创新创业发展若干举措（试行）》（2026-12-04 印发，zjk.gov.cn），试行期一年；补贴均"据实核销"，以当地评审结果为准。</p>
+    <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">邯郸：新浪财经转邯郸发布（2026-11-25）、新华丝路网（2026-12-17）；温州：温州市政府网（2026-12-13）；张江：中国新闻网上海（2026-12-20）、澎湃新闻（2026-12-22）。</p>
+    <p style="margin:0;font-size:13px;line-height:1.7;color:#8a949f;">本工具为信息自查参考，不构成承诺；申领前以当地主管部门与平台最新公示为准。</p>
+  </div>
+
+</div>
+
+<script>
+var DATA = {
+  zjk: {
+    name: '河北张家口',
+    subsidies: [
+      { t: '算力券（新入驻一次性）', v: '5000 元', d: '首次入驻市级认定 OPC 社区、完成工商注册并实质运营即可申领，每户限一次，预授额度、据实核销。' },
+      { t: '算力使用费补贴', v: '30%，年上限 100 万元', d: '入驻稳定经营满半年、开展实质性研发运营可申报，项目通过评审后按 30% 补贴。' },
+      { t: '数据使用费补贴', v: '30%，年上限 50 万元', d: '口径同上，单主体每年度封顶。' },
+      { t: '工位费', v: '首年全免、次年半价', d: '市级 OPC 社区实行工位梯度优惠；支持"工位注册""一址多照"。' }
+    ],
+    entries: [
+      { t: '"幸福张家口" APP · OPC 创业专栏', d: '电子化登记、税务备案、政策咨询、合规指导一站式；市县政务大厅设 OPC 创业服务专窗。' },
+      { t: '政府 AI 场景需求清单（揭榜挂帅）', d: '各主管部门常态化征集公布 AI 应用场景需求，市级数字化项目同等技术条件下采购 OPC 服务成果。' }
+    ]
+  },
+  hd: {
+    name: '河北邯郸（经开π）',
+    subsidies: [
+      { t: '算力券补贴', v: '额度以平台公示为准', d: '经π平台统一供给算力，创业者申领算力券、按项目结算，大幅压缩 AI 使用开支。' },
+      { t: '政企订单池', v: '首批 9 单、总额超 130 万元', d: '政企真实 AI 场景需求在平台发布，创业者揭榜接单，平台主理人全程跟进交付；首批订单已全部由本地团队承接。' }
+    ],
+    entries: [
+      { t: '经开π · OPC 生态服务平台', d: '算力、模型、订单、政策六类资源；接入 20 余款主流大模型，提供合同审核、数据分析、公文写作等开箱即用工具。' },
+      { t: 'OPC 创享社区（经开区科创产业园）', d: '免费共享工位起步，低门槛入驻。' }
+    ]
+  },
+  wz: {
+    name: '浙江温州',
+    subsidies: [
+      { t: '公益撮合（零费用）', v: '不收撮合费', d: '"企鹅微单"为全国首个公益性线上技能撮合平台，由腾讯 SSV 与温州市人社局等联合发起。' },
+      { t: '信用凭证', v: '接单记录可随身带', d: '平台内置信用评价与纠纷调解机制，接单记录和服务评价沉淀为线上信用凭证。' }
+    ],
+    entries: [
+      { t: '企鹅微单（微信生态内）', d: '需求发布、匹配沟通、下单交付、验收结算全流程闭环，全国可接；与商协会共建"温州订单网络"、与全国 OPC 社区共建跨区域协作网络。' },
+      { t: '温州 OPC 创业学院', d: 'AI 工具应用、订单承接、项目交付培训；温州人保财险有"OPC 社区创客保"。' }
+    ]
+  },
+  sh: {
+    name: '上海浦东 / 张江',
+    subsidies: [
+      { t: '文创专项资金', v: '品牌化项目最高 500 万元', d: '浦东以文化创意产业专项资金加码扶持 AIGC 全链条生态。' },
+      { t: '"张江杯"大赛奖励', v: '100 万现金 + 1000 万算力券', d: '国际青年 AIGC 视听内容创新创业大赛，获奖作品可优先对接基地孵化资源。' }
+    ],
+    entries: [
+      { t: 'AIGC 视听内容接单广场', d: '对接张江科学城 2.4 万家企业的宣传片、产品推广、文旅出海需求；设政府端、企业端、个人端，看样片点"做同款"发需求。' },
+      { t: '张江青创营 AIGC 短剧创业基地', d: '已集聚 18 家企业，计划三年培育 1000 家 OPC；提供培训、接单与短剧海外发行服务。' }
+    ]
+  },
+  other: {
+    name: '其他城市',
+    subsidies: [
+      { t: '本地专项政策', v: '暂未查到，别硬填', d: '本轮未核实到你所在城市的 OPC 专项补贴，不建议照搬上述数字。可关注本地人社局、科技局公众号，搜索"揭榜挂帅""AI 场景清单""算力券"。' }
+    ],
+    entries: [
+      { t: '企鹅微单（微信生态内，全国可接）', d: '公益性撮合平台，不限于温州本地创业者。' },
+      { t: '各地"揭榜挂帅"需求清单', d: '多数城市科技 / 数据部门会定期发布 AI 应用场景需求，适合主动投递。' }
+    ]
+  }
+};
+
+var CHECKS = [
+  '完成工商注册（个体户或公司）',
+  '经营范围包含 AI 内容创作、数据标注、模型微调、数字化开发、智能体服务等方向',
+  '入驻市级认定的 OPC 生态社区（或本地同类载体）',
+  '使用社区工位、算力或工具底座开展业务（实质性运营）',
+  '稳定经营满半年，有真实研发运营记录',
+  '接受社区地址托管核验，配合建立入驻台账'
+];
+
+function money(v) {
+  var n = parseFloat(v);
+  if (isNaN(n) || n <= 0) return null;
+  return n;
+}
+
+function render() {
+  var city = document.getElementById('city').value;
+  var entity = document.getElementById('entity').value;
+  var spend = money(document.getElementById('spend').value);
+  var d = DATA[city];
+  var html = '';
+
+  // 补贴卡
+  html += '<div style="background:#ffffff;border:1px solid #d8e5df;border-radius:10px;padding:18px 16px;margin-bottom:16px;">';
+  html += '<div style="font-size:15px;font-weight:600;color:#16211c;margin-bottom:4px;">② ' + d.name + ' · 你能领什么</div>';
+  var entName = {none:'还没注册', geti:'个体户', opc:'一人公司', small:'小微企业'}[entity];
+  html += '<div style="font-size:13px;color:#8a949f;margin-bottom:12px;">当前主体：' + entName + '</div>';
+  for (var i = 0; i < d.subsidies.length; i++) {
+    var s = d.subsidies[i];
+    html += '<div style="padding:12px 0;border-top:1px solid #eef4f1;">';
+    html += '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:600;color:#2b2b2b;">' + s.t + '</span><span style="font-size:14px;font-weight:700;color:#1e6e54;white-space:nowrap;">' + s.v + '</span></div>';
+    html += '<div style="font-size:13px;line-height:1.7;color:#5f6f67;margin-top:4px;">' + s.d + '</div>';
+    html += '</div>';
+  }
+  // 主体提示
+  var tip = '';
+  if (city === 'zjk') {
+    if (entity === 'none') tip = '第一步是完成工商注册：张家口支持"工位注册""一址多照"，一个共享工位就能当注册地址，注册后才能申领 5000 元算力券。';
+    else if (entity === 'geti') tip = '个体户可入驻社区；算力券与补贴按"完成工商注册并实质运营"口径执行，申领前与社区确认个体户适用细节。';
+    else tip = '已注册主体：入驻市级认定社区并实质运营满半年后，可申报 30% 算力 / 数据费补贴。';
+  } else if (city === 'hd') {
+    tip = entity === 'none' ? '先注册，再入驻经开π或 OPC 创享社区，订单与算力券都通过平台走。' : '入驻后即可揭榜政企订单，首批 130 万元订单池已放出。';
+  } else if (city === 'wz') {
+    tip = entity === 'none' ? '企鹅微单走微信生态，注册主体不是硬门槛，但接单结算和信用积累建议尽早注册。' : '把接单记录攒成信用凭证，是你在平台上最值钱的资产。';
+  } else if (city === 'sh') {
+    tip = entity === 'none' ? '张江基地面向个人创作者开放，先通过接单广场接小单，再考虑注册主体对接专项资金。' : '专项资金按项目申报，注意留存作品与合同等申报材料。';
+  } else {
+    tip = entity === 'none' ? '没有本地政策也不影响起步：企鹅微单全国可接，先跑通第一单，再回头看本地政策。' : '建议主动关注本地"揭榜挂帅"清单，政企需求不限于 OPC 专项政策。';
+  }
+  html += '<div style="margin-top:12px;padding:10px 12px;background:#eef6f2;border-radius:8px;font-size:13px;line-height:1.7;color:#1e6e54;">' + tip + '</div>';
+
+  // 算力补贴估算（仅张家口有明确计算口径）
+  if (city === 'zjk' && spend) {
+    var subsidy = Math.min(spend * 0.3, 100);
+    var dataSub = Math.min(spend * 0.3, 50);
+    html += '<div style="margin-top:12px;padding:12px;background:#f2f8f5;border:1px solid #d8e5df;border-radius:8px;">';
+    html += '<div style="font-size:13px;font-weight:600;color:#16211c;margin-bottom:6px;">补贴估算（按已核实政策口径）</div>';
+    html += '<div style="font-size:13px;line-height:1.8;color:#2b2b2b;">年算力支出 ' + spend + ' 万元 × 30% = <strong>' + subsidy.toFixed(2) + ' 万元</strong>（上限 100 万元/年）<br>若同为数据支出：最高可补 <strong>' + dataSub.toFixed(2) + ' 万元</strong>（上限 50 万元/年）<br><span style="color:#8a949f;">另加新入驻一次性算力券 5000 元。均为据实核销，以评审结果为准。</span></div>';
+    html += '</div>';
+  } else if (city === 'zjk') {
+    html += '<div style="margin-top:12px;font-size:13px;color:#8a949f;">填入年算力支出，可按 30% 口径估算补贴金额。</div>';
+  }
+  html += '</div>';
+
+  // 订单入口
+  html += '<div style="background:#ffffff;border:1px solid #d8e5df;border-radius:10px;padding:18px 16px;margin-bottom:16px;">';
+  html += '<div style="font-size:15px;font-weight:600;color:#16211c;margin-bottom:10px;">政企订单入口清单</div>';
+  for (var j = 0; j < d.entries.length; j++) {
+    var e = d.entries[j];
+    html += '<div style="padding:10px 0;border-top:1px solid #eef4f1;"><div style="font-size:14px;font-weight:600;color:#2b2b2b;">' + e.t + '</div><div style="font-size:13px;line-height:1.7;color:#5f6f67;margin-top:2px;">' + e.d + '</div></div>';
+  }
+  html += '</div>';
+
+  document.getElementById('out').innerHTML = html;
+  renderChecks();
+}
+
+function renderChecks() {
+  var boxes = document.querySelectorAll('#checklist input');
+  var done = 0;
+  for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) done++;
+  var bar = document.getElementById('checkBar');
+  if (done === 0) bar.textContent = '一项都没勾？先去完成工商注册，其余的路都是通的。';
+  else if (done < 4) bar.textContent = '已完成 ' + done + '/' + CHECKS.length + '：注册和入驻是底线，满半年才能申报 30% 补贴。';
+  else if (done < CHECKS.length) bar.textContent = '已完成 ' + done + '/' + CHECKS.length + '：快够格了，把剩下的补齐，补贴就能往上报。';
+  else bar.textContent = '6/6 全勾：你已符合张家口口径下的申报条件，去社区申报吧。';
+}
+
+(function init() {
+  var wrap = document.getElementById('checklist');
+  var html = '';
+  for (var i = 0; i < CHECKS.length; i++) {
+    html += '<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid #eef4f1;font-size:14px;line-height:1.6;color:#2b2b2b;cursor:pointer;">';
+    html += '<input type="checkbox" onchange="renderChecks()" style="margin-top:3px;width:18px;height:18px;accent-color:#1e6e54;flex-shrink:0;">';
+    html += '<span>' + CHECKS[i] + '</span></label>';
+  }
+  wrap.innerHTML = html;
+  render();
+})();
+</script>
+</body>
+</html>
