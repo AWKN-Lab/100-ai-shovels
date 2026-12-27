@@ -108,8 +108,15 @@ const PACK_HINTS = {
 function run(){
   const src=document.getElementById('src').value.trim();
   if(!src){ alert('先粘贴客户需求原话'); return; }
-  const low=src.toLowerCase();
-  const hits=CATS.map(c=>({...c, score:c.kw.filter(k=>low.includes(k.toLowerCase())).length})).filter(c=>c.score>0).sort((a,b)=>b.score-a.score);
+  // 先分离明确排除的交付物，再按唯一关键词计分。含糊时让客户确认。
+  const clauses=src.toLowerCase().split(/[，,。；;！!？?\n]|但是|但|改成|而是|只要|只需/);
+  const wanted=clauses.map(part=>part.trim()
+    .replace(/^(?:[a-z]+|[\u4e00-\u9fa5]+)(?:不需要|不要|不用)$/,'')
+    .replace(/(?:不需要|不要|不用|不做|无需|拒绝|排除).*$/,'')).join(' ');
+  const hits=CATS.map(c=>{
+    const keys=new Set(c.kw.map(k=>k.toLowerCase()));
+    return {...c, score:[...keys].filter(k=>wanted.includes(k)).length};
+  }).filter(c=>c.score>0).sort((a,b)=>b.score-a.score);
   const out=document.getElementById('result'); out.style.display='block';
   if(!hits.length){
     out.innerHTML=`<div class="out"><h3>没有命中常见品类关键词</h3><ul><li>先用一句话跟客户对齐：最终交付物是什么、给谁用、什么时候要</li><li>对照四类再判断：编程建站 / PPT办公 / 漫剧短视频 / 图文设计</li><li>判断不了就别硬接——需求说不清的单，交付时最容易扯皮</li></ul></div>`;
@@ -117,7 +124,7 @@ function run(){
   }
   const c=hits[0];
   const confirm=`【需求确认单】\n品类：${c.name}\n最终交付物：${c.items[0].replace('先确认：','')}\n交付形式：${c.items[1].replace('交付物：','')}\n交付时间：____（和客户约定，加急另计）\n修改次数：含 2 轮，超出按 ____ 元/轮\n定金：____%（建议 30%-50%）\n源文件：□ 交付 □ 不交付（提前谈死）`;
-  const pack=(()=>{ for(const k in PACK_HINTS){ if(low.includes('教程')||low.includes('模板')||low.includes('工作流')) return PACK_HINTS[k]; } return PACK_HINTS[c.key]; })();
+  const pack=PACK_HINTS[c.key];
   out.innerHTML=
   hits.slice(0,2).map(x=>`<div class="out"><h3>${x.name}</h3><div class="fit">${x.fit}</div><ul>${x.items.map(i=>`<li>${i}</li>`).join('')}<li><b>报价思路</b>：${x.base<=120?'单价低（几十到两三百），靠走量和回头客':'常见行情从几十元到数千元不等，按功能点/条数报价，不按小时'}</li></ul></div>`).join('')+
   `<div class="out"><h3>📤 可直接发给客户的需求确认单</h3><div class="copyblk" id="confirmBlk">${confirm}</div><button class="cp" onclick="cp('confirmBlk',this)">复制确认单</button></div>`+
