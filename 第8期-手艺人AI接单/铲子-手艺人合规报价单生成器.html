@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手艺人合规报价单生成器 · 第8期铲子</title>
+</head>
+<body style="margin:0;background:#f7f5f2;color:#33302b;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+<div style="max-width:640px;margin:0 auto;padding:20px 16px 48px;">
+
+  <div style="background:#1f5f8b;border-radius:12px;padding:22px 18px;color:#ffffff;margin-bottom:16px;">
+    <div style="font-size:12px;letter-spacing:3px;opacity:.8;margin-bottom:6px;">用 AI 重做 100 个小生意 · 第 8 期铲子</div>
+    <div style="font-size:21px;font-weight:700;line-height:1.35;">手艺人合规报价单生成器</div>
+    <div style="font-size:13px;opacity:.85;margin-top:8px;line-height:1.6;">按中消协《上门维修计价消费提示》要求设计：先报价后施工、明确计价单位与总价范围、增项需确认。填完即出单，一键复制发客户。数据只在你的手机里，不上传。</div>
+  </div>
+
+  <!-- 模块一：报价单生成器 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1f5f8b;margin-bottom:4px;">① 报价单生成</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">带 * 为必填。单价 × 预计用量自动算小计，总价按 ±15% 给出范围。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 服务项目（如：厨房下水道疏通）</label>
+    <input id="qItem" placeholder="例：厨房下水道疏通" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 计价单位（项 / 台 / 米 / 次 / 平方米）</label>
+    <input id="qUnit" placeholder="例：项" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 单价（元）</label>
+    <input id="qPrice" type="number" inputmode="decimal" placeholder="例：150" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 预计用量</label>
+    <input id="qQty" type="number" inputmode="decimal" placeholder="例：1" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">上门费（元，没有填 0）</label>
+    <input id="qVisit" type="number" inputmode="decimal" value="0" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">检测费（元，没有填 0）</label>
+    <input id="qCheck" type="number" inputmode="decimal" value="0" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">预计材料费（元，没有填 0）</label>
+    <input id="qMat" type="number" inputmode="decimal" value="0" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">质保期</label>
+    <select id="qWarranty" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:14px;background:#fff;">
+      <option value="90 天">90 天</option>
+      <option value="180 天" selected>180 天</option>
+      <option value="1 年">1 年</option>
+      <option value="2 年">2 年</option>
+    </select>
+
+    <button onclick="genQuote()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#1f5f8b;border:none;border-radius:8px;cursor:pointer;">生成报价单</button>
+
+    <div id="quoteOut" style="display:none;margin-top:14px;">
+      <pre id="quoteText" style="white-space:pre-wrap;background:#f4f1ea;border:1px solid #e2ddd4;border-radius:8px;padding:14px;font-size:13.5px;line-height:1.7;font-family:inherit;color:#33302b;"></pre>
+      <button onclick="copyText('quoteText','quoteCopyTip')" style="width:100%;padding:11px 0;font-size:15px;font-weight:600;color:#1f5f8b;background:#eaf1f6;border:1px solid #b9cede;border-radius:8px;cursor:pointer;">一键复制报价单</button>
+      <div id="quoteCopyTip" style="display:none;margin-top:8px;font-size:13px;color:#3d9a5f;text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- 模块二：增项确认话术 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1f5f8b;margin-bottom:4px;">② 增项确认话术</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">施工中发现新问题要用它：说清增什么、为什么、加多少钱，客户回复确认后才动工，聊天记录就是留痕。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 发现的问题（如：主管道接口老化开裂）</label>
+    <input id="aIssue" placeholder="例：主管道接口老化开裂" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 需要增加的项目（如：更换接口+密封圈）</label>
+    <input id="aWork" placeholder="例：更换接口+密封圈" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 增项费用（元）</label>
+    <input id="aCost" type="number" inputmode="decimal" placeholder="例：80" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:14px;">
+
+    <button onclick="genAddOn()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#e07b39;border:none;border-radius:8px;cursor:pointer;">生成增项确认话术</button>
+
+    <div id="addOnOut" style="display:none;margin-top:14px;">
+      <pre id="addOnText" style="white-space:pre-wrap;background:#fdf3ec;border:1px solid #eed9c6;border-radius:8px;padding:14px;font-size:13.5px;line-height:1.7;font-family:inherit;color:#33302b;"></pre>
+      <button onclick="copyText('addOnText','addOnCopyTip')" style="width:100%;padding:11px 0;font-size:15px;font-weight:600;color:#b05f22;background:#fdf3ec;border:1px solid #e0b58e;border-radius:8px;cursor:pointer;">一键复制话术</button>
+      <div id="addOnCopyTip" style="display:none;margin-top:8px;font-size:13px;color:#3d9a5f;text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- 模块三：漏单估算器 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1f5f8b;margin-bottom:4px;">③ 漏单估算器</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">算一算没接到的电话值多少钱：未接来电 × 成交率按三成估 × 客单价 × 30 天。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 平均每天未接 / 未回的咨询电话（个）</label>
+    <input id="lMissed" type="number" inputmode="numeric" placeholder="例：2" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 平均客单价（元/单）</label>
+    <input id="lTicket" type="number" inputmode="numeric" placeholder="例：260" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:14px;">
+
+    <button onclick="calcLost()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#1f5f8b;border:none;border-radius:8px;cursor:pointer;">算算一个月漏了多少钱</button>
+    <div id="lostOut" style="display:none;margin-top:14px;background:#eaf1f6;border:1px solid #b9cede;border-radius:8px;padding:14px;font-size:14px;line-height:1.8;color:#1a3a50;"></div>
+  </div>
+
+  <!-- 模块四：合规自查清单 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1f5f8b;margin-bottom:4px;">④ 中消协合规自查清单</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">依据中消协等三家机构 2026 年 12 月发布的上门维修计价消费提示整理。接单前过一遍，纠纷少一大半。</div>
+    <div id="checklist"></div>
+    <div id="checkResult" style="margin-top:12px;font-size:14px;color:#5f6a72;"></div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.7;color:#8a949f;">
+    合规提示：本工具按公开的消费提示要求整理生成话术模板，不构成法律意见；各地对上门服务明码标价另有具体规定的，以当地要求为准。所有数据仅保存在本页面，不上传任何服务器。
+  </div>
+
+</div>
+
+<script>
+function $(id){ return document.getElementById(id); }
+function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+
+function genQuote(){
+  var item=$('qItem').value.trim(), unit=$('qUnit').value.trim()||'项',
+      price=parseFloat($('qPrice').value), qty=parseFloat($('qQty').value),
+      visit=parseFloat($('qVisit').value)||0, check=parseFloat($('qCheck').value)||0,
+      mat=parseFloat($('qMat').value)||0, war=$('qWarranty').value;
+  if(!item||isNaN(price)||isNaN(qty)||price<0||qty<=0){ alert('请把带 * 的项目填完整：服务项目、单价、预计用量'); return; }
+  var sub=price*qty, base=sub+visit+check, total=base+mat;
+  var lo=total, hi=total*1.15;
+  var lines=[];
+  lines.push('【上门服务报价单】');
+  lines.push('服务项目：'+item);
+  lines.push('计价方式：'+money(price)+' 元/'+unit+' × 预计 '+qty+' '+unit+' = '+money(sub)+' 元');
+  if(visit>0) lines.push('上门费：'+money(visit)+' 元');
+  if(check>0) lines.push('检测费：'+money(check)+' 元');
+  if(mat>0) lines.push('预计材料费：'+money(mat)+' 元（以实际使用为准，多退少补）');
+  lines.push('————————————');
+  lines.push('预计总价范围：'+money(lo)+' ~ '+money(hi)+' 元');
+  lines.push('');
+  lines.push('说明：');
+  lines.push('1. 本单为施工前报价，确认后再开工；');
+  lines.push('2. 施工中如需增加项目，将另行报价，经您确认后才施工，费用以确认记录为准；');
+  lines.push('3. 保修期：完工后 '+war+' 内同一问题免费返修；');
+  lines.push('4. 本报价单以文字形式发送，请保留作为凭证。');
+  $('quoteText').textContent=lines.join('\n');
+  $('quoteOut').style.display='block';
+}
+
+function genAddOn(){
+  var issue=$('aIssue').value.trim(), work=$('aWork').value.trim(), cost=parseFloat($('aCost').value);
+  if(!issue||!work||isNaN(cost)||cost<0){ alert('请把三项都填完整：问题、增项内容、费用'); return; }
+  var lines=[];
+  lines.push('【增项确认】');
+  lines.push('师傅在施工中发现：'+issue+'。');
+  lines.push('建议增加项目：'+work+'，费用 '+money(cost)+' 元。');
+  lines.push('该项不在原报价单内，属于增项。您回复"同意"后我们才继续施工；不增项也不影响已完成部分的质量。');
+  lines.push('（确认后此消息与您的回复一并作为费用凭证保留）');
+  $('addOnText').textContent=lines.join('\n');
+  $('addOnOut').style.display='block';
+}
+
+function calcLost(){
+  var m=parseInt($('lMissed').value), t=parseFloat($('lTicket').value);
+  if(isNaN(m)||m<0||isNaN(t)||t<=0){ alert('请填写未接来电数和客单价'); return; }
+  var perDay=m*0.3*t, perMonth=perDay*30;
+  $('lostOut').innerHTML='按成交率 30% 估算：<br>每天漏掉约 <strong>'+money(perDay)+'</strong> 元<br>一个月漏掉约 <strong>'+money(perMonth)+'</strong> 元<br>一年就是约 <strong>'+money(perMonth*12)+'</strong> 元。<br><span style="font-size:12px;color:#5f7a91;">这些电话接住一部分，就够付一个 AI 接待员了。</span>';
+  $('lostOut').style.display='block';
+}
+
+var CHECKS=[
+  '先报价后施工：客户确认报价单之后才动工',
+  '报价写明计价单位、单价、预计用量和总价范围',
+  '不只报单价：总价范围一并告知客户',
+  '不低价引流：广告价与实际收费一致',
+  '增项先确认：新增项目单独报价，客户同意后再施工',
+  '增项留痕：确认记录（微信/短信）保留可查',
+  '材料费透明：用量和单价写清，多退少补',
+  '质保有承诺：保修范围和期限写进报价单',
+  '完工给凭证：报价单+收费明细一并发给客户'
+];
+function renderChecks(){
+  var html='';
+  for(var i=0;i<CHECKS.length;i++){
+    html+='<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #eee7db;font-size:14px;line-height:1.6;color:#33302b;cursor:pointer;">'
+        +'<input type="checkbox" class="ck" onchange="checkCount()" style="margin-top:3px;flex:none;">'
+        +'<span>'+CHECKS[i]+'</span></label>';
+  }
+  $('checklist').innerHTML=html;
+}
+function checkCount(){
+  var all=document.querySelectorAll('.ck'), done=document.querySelectorAll('.ck:checked').length;
+  $('checkResult').innerHTML = done===all.length
+    ? '<span style="color:#3d9a5f;font-weight:600;">✓ '+done+'/'+all.length+' 全部达标——这套流程本身就是你的口碑。</span>'
+    : '已自查 '+done+'/'+all.length+' 项。没勾的，就是客户投诉最容易找上门的地方。';
+}
+
+function copyText(textId, tipId){
+  var text=$(textId).textContent, tip=$(tipId);
+  function show(msg,ok){ tip.textContent=msg; tip.style.display='block'; tip.style.color=ok?'#3d9a5f':'#b05f22'; }
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=text;
+    ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=document.execCommand('copy'); document.body.removeChild(ta);
+    show(ok?'已复制，直接粘贴发给客户即可':'复制未成功：请长按文本手动全选复制', ok);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ show('已复制，直接粘贴发给客户即可',true); }, fallback);
+  } else { fallback(); }
+}
+
+renderChecks();
+</script>
+</body>
+</html>
