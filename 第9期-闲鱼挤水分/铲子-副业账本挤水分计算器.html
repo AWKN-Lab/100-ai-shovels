@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>副业账本挤水分计算器 · 第9期铲子</title>
+</head>
+<body style="margin:0;background:#f7f5f2;color:#33302b;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+<div style="max-width:640px;margin:0 auto;padding:20px 16px 48px;">
+
+  <div style="background:#b7791f;border-radius:12px;padding:22px 18px;color:#ffffff;margin-bottom:16px;">
+    <div style="font-size:12px;letter-spacing:3px;opacity:.8;margin-bottom:6px;">用 AI 重做 100 个小生意 · 第 9 期铲子</div>
+    <div style="font-size:21px;font-weight:700;line-height:1.35;">副业账本挤水分计算器</div>
+    <div style="font-size:13px;opacity:.9;margin-top:8px;line-height:1.6;">流水不是收入，单量不是时薪。把账填进来，算出真实净利和时薪；再遇到"月入过万"的宣传，先用翻译器过一遍。数据只在你的手机里，不上传。</div>
+  </div>
+
+  <!-- 模块一：真实账本计算器 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#b7791f;margin-bottom:4px;">① 真实账本计算器</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">按一个月填。手续费和退货损耗按比例扣，工具订阅和生成额度是固定开销，投入小时决定你真正的时薪。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 当月流水（元，收到的总钱数）</label>
+    <input id="cRevenue" type="number" inputmode="decimal" placeholder="例：38527" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 平台手续费（%）</label>
+    <input id="cFee" type="number" inputmode="decimal" placeholder="例：1（没有填 0）" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 退货 / 重做损耗（%）</label>
+    <input id="cRefund" type="number" inputmode="decimal" placeholder="例：5（没有填 0）" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 当月投入小时（含接单、制作、售后、闲聊回复）</label>
+    <input id="cHours" type="number" inputmode="decimal" placeholder="例：180" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">工具订阅 / 生成额度 / 会员（元/月）</label>
+    <input id="cTools" type="number" inputmode="decimal" value="0" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">其他开销：素材、推广、设备折旧等（元/月）</label>
+    <input id="cOther" type="number" inputmode="decimal" value="0" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:14px;">
+
+    <button onclick="calcLedger()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#b7791f;border:none;border-radius:8px;cursor:pointer;">算出真实净利和时薪</button>
+    <div id="ledgerOut" style="display:none;margin-top:14px;background:#faf5ea;border:1px solid #e2d3b3;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;color:#4a3c1e;"></div>
+  </div>
+
+  <!-- 模块二：宣传翻译器 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#b7791f;margin-bottom:4px;">② "月入过万"宣传翻译器</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">刷到"宝妈靠 AI 月入 3 万"这类帖子，先把原话粘进来，翻译器替你问三个问题：个案还是平均？流水还是净利？钱在哪个池子里？</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 原话（粘贴宣传句或关键词）</label>
+    <textarea id="tInput" rows="3" placeholder="例：00后女生用AI做图，闲鱼月入3万，单量涨了157%" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:14px;font-family:inherit;line-height:1.6;resize:vertical;"></textarea>
+
+    <button onclick="translateClaim()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#a0430f;border:none;border-radius:8px;cursor:pointer;">翻译这条宣传</button>
+    <div id="transOut" style="display:none;margin-top:14px;background:#fdf3ec;border:1px solid #eed9c6;border-radius:8px;padding:14px;font-size:13.5px;line-height:1.8;color:#5a3521;"></div>
+  </div>
+
+  <!-- 模块三：防骗三道防线 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#b7791f;margin-bottom:4px;">③ 接单防骗三道防线自查</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">副业新人最容易被收割的三个口子。接单前过一遍，三条全红才接。</div>
+    <div id="guardList"></div>
+    <div id="guardResult" style="margin-top:12px;font-size:14px;color:#5f6a72;"></div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.7;color:#8a949f;">
+    说明：本工具按公开报道的行业数据整理计算口径（如闲鱼轻创业群体月均成交额约 897 元、真实账本摊到时薪约 22.7 元的个案），不构成投资或经营建议；时薪对比仅为参考，各地最低工资标准以当地公布为准。所有数据仅保存在本页面，不上传任何服务器。
+  </div>
+
+</div>
+
+<script>
+function $(id){ return document.getElementById(id); }
+function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+
+function calcLedger(){
+  var rev=parseFloat($('cRevenue').value),
+      fee=parseFloat($('cFee').value)||0,
+      refund=parseFloat($('cRefund').value)||0,
+      hours=parseFloat($('cHours').value),
+      tools=parseFloat($('cTools').value)||0,
+      other=parseFloat($('cOther').value)||0;
+  if(isNaN(rev)||rev<=0||isNaN(hours)||hours<=0||fee<0||refund<0||tools<0||other<0){ alert('请把带 * 的项目填完整：流水、投入小时；比例不能为负'); return; }
+  var feeAmt=rev*fee/100, refundAmt=rev*refund/100;
+  var net=rev-feeAmt-refundAmt-tools-other;
+  var wage=hours>0?net/hours:0;
+  var minWage=22;
+  var lines=[];
+  lines.push('【这本账挤完水分】');
+  lines.push('流水 '+money(rev)+' 元');
+  if(feeAmt>0) lines.push('− 平台手续费 '+money(feeAmt)+' 元');
+  if(refundAmt>0) lines.push('− 退货/重做损耗 '+money(refundAmt)+' 元');
+  if(tools>0) lines.push('− 工具订阅/额度 '+money(tools)+' 元');
+  if(other>0) lines.push('− 其他开销 '+money(other)+' 元');
+  lines.push('＝ 真实净利 '+money(net)+' 元');
+  lines.push('');
+  lines.push('投入 '+hours+' 小时 → 时薪约 '+money(wage)+' 元');
+  var cmp = wage>=minWage
+    ? '高于约 22 元的参照线，这本账算得清，副业才有意义。'
+    : '低于约 22 元的参照线：要么提价、要么换客单价更高的活，要么把它当爱好。';
+  lines.push(cmp);
+  if(net<0) lines.push('注意：净利为负，这是在花钱上班。');
+  $('ledgerOut').innerHTML=lines.join('<br>');
+  $('ledgerOut').style.display='block';
+}
+
+function translateClaim(){
+  var raw=$('tInput').value.trim();
+  if(!raw){ alert('先把宣传原话粘进来'); return; }
+  var pct = (raw.match(/(\d+(?:\.\d+)?)\s*万/)||[null,null])[1];
+  var amount = pct ? pct+' 万' : 'X';
+  var lines=[];
+  lines.push('【翻译结果】原话：「'+raw.slice(0,60)+(raw.length>60?'…':'')+'」');
+  lines.push('');
+  lines.push('问题一：个案还是平均？');
+  lines.push('→ 宣传挑的是最赚钱的那个人。平台上轻创业卖家月均成交额约 897 元——这是平均值，连"月入"都算不上。');
+  lines.push('');
+  lines.push('问题二：流水还是净利？');
+  lines.push('→ 「月入 '+amount+'」大概率是成交额。真实账本里，流水 3.8 万的 AI 写真小夫妻，净利 1.68 万，摊到时薪约 22.7 元。');
+  lines.push('');
+  lines.push('问题三：钱在哪个池子里？');
+  lines.push('→ 接单赚钱的是大多数（AI 技能接单占 45.1%），但真正躺赚的池子在卖教程（8.1%）和卖模板（6.6%）。教你赚钱的人，赚的往往不是干活的钱。');
+  lines.push('');
+  lines.push('翻译完的一句话：把「月入」换成「月均成交额」，把「轻松」换成「时薪 22.7 元」，再决定要不要入场。');
+  $('transOut').innerHTML=lines.join('<br>');
+  $('transOut').style.display='block';
+}
+
+var GUARDS=[
+  '第一道：先交钱的不接。任何"交押金/保证金/培训费才派单"的，直接拉黑——正经雇主不会反向收钱。',
+  '第二道：只在平台内担保交易。加微信私下转账、绕开平台付款的，等于放弃唯一的退款和申诉通道。',
+  '第三道：想清楚有没有积累效应。纯计件、无复购、无作品沉淀的活，单价只会越卷越低；能留下作品或回头客的，才值得做。'
+];
+function renderGuards(){
+  var html='';
+  for(var i=0;i<GUARDS.length;i++){
+    html+='<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #eee7db;font-size:14px;line-height:1.6;color:#33302b;cursor:pointer;">'
+        +'<input type="checkbox" class="gk" onchange="guardCount()" style="margin-top:3px;flex:none;">'
+        +'<span>'+GUARDS[i]+'</span></label>';
+  }
+  $('guardList').innerHTML=html;
+}
+function guardCount(){
+  var all=document.querySelectorAll('.gk'), done=document.querySelectorAll('.gk:checked').length;
+  $('guardResult').innerHTML = done===all.length
+    ? '<span style="color:#3d9a5f;font-weight:600;">✓ 三道防线全过——这单可以接。</span>'
+    : '已过 '+done+'/3 道防线。没过的那条，就是钱被人拿走的那条。';
+}
+
+renderGuards();
+</script>
+</body>
+</html>
