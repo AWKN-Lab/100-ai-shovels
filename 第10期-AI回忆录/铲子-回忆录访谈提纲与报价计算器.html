@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回忆录访谈提纲与报价计算器 · 第10期铲子</title>
+</head>
+<body style="margin:0;background:#f7f4ef;color:#33302b;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+<div style="max-width:640px;margin:0 auto;padding:20px 16px 48px;">
+
+  <div style="background:#7a5230;border-radius:12px;padding:22px 18px;color:#ffffff;margin-bottom:16px;">
+    <div style="font-size:12px;letter-spacing:3px;opacity:.8;margin-bottom:6px;">用 AI 重做 100 个小生意 · 第 10 期铲子</div>
+    <div style="font-size:21px;font-weight:700;line-height:1.35;">回忆录访谈提纲与报价计算器</div>
+    <div style="font-size:13px;opacity:.9;margin-top:8px;line-height:1.6;">接一单回忆录代写：先用提纲生成器备好访谈问题，再用成本计算器算出报价，最后过一遍"去AI味"与授权自查。数据只在你的手机里，不上传。</div>
+  </div>
+
+  <!-- 模块一：访谈提纲生成器 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#7a5230;margin-bottom:4px;">① 访谈提纲生成器</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">按老人的情况生成"童年—求学—工作—成家—晚年"五大章节的访谈问题清单（思路参考"小岚"小程序的 36 问结构）。带 * 的问题每章必问，其余按老人状态取舍。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 老人的年代（如：1950 年代生）</label>
+    <input id="pEra" type="text" placeholder="例：1950 年代" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 主要职业 / 一生最久的工作</label>
+    <input id="pJob" type="text" placeholder="例：纺织厂女工 / 中学教师" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">家庭与重要经历（可留空，有助生成更贴身的问题）</label>
+    <input id="pFam" type="text" placeholder="例：知青下乡 / 早年随军 / 三个孩子" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">方言 / 口音（生成后访谈时注意保留原话）</label>
+    <input id="pDialect" type="text" placeholder="例：吴语 / 粤语 / 东北话" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:14px;">
+
+    <button onclick="genOutline()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#7a5230;border:none;border-radius:8px;cursor:pointer;">生成分章节访谈提纲</button>
+    <div id="outlineOut" style="display:none;margin-top:14px;background:#f8f2e9;border:1px solid #e0d2ba;border-radius:8px;padding:14px;font-size:13.5px;line-height:1.9;color:#4a3a22;"></div>
+    <button id="outlineCopyBtn" onclick="copyText('outlineOut','outlineCopyBtn')" style="display:none;width:100%;margin-top:10px;padding:11px 0;font-size:14px;font-weight:600;color:#7a5230;background:#f3ece1;border:1px solid #d9cbb2;border-radius:8px;cursor:pointer;">复制提纲全文</button>
+  </div>
+
+  <!-- 模块二：成本与报价计算器 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#7a5230;margin-bottom:4px;">② 成书成本与报价计算器</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">填这一单的真实开销，算出成本和建议报价。市场参照：AI 辅助主流价 2000-5000 元（慰康 4 万字精装两本 2880 元），带书号出版 3 万-8 万。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 访谈次数 × 每次时长（小时）</label>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <input id="qSessions" type="number" inputmode="decimal" placeholder="次数，例：2" style="flex:1;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;">
+      <input id="qHours" type="number" inputmode="decimal" placeholder="每次小时，例：2" style="flex:1;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;">
+    </div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 你的期望时薪（元/小时，含访谈、核稿、排版对接全部时间）</label>
+    <input id="qWage" type="number" inputmode="decimal" placeholder="例：80" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">AI 工具月费（转写/生成/修图订阅，元）</label>
+    <input id="qTools" type="number" inputmode="decimal" value="0" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 印刷单价（元/本）× 本数</label>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <input id="qUnit" type="number" inputmode="decimal" placeholder="单价，例：120" style="flex:1;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;">
+      <input id="qCopies" type="number" inputmode="decimal" placeholder="本数，例：3" style="flex:1;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;">
+    </div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">老照片修复张数（按 5 元/张估）</label>
+    <input id="qPhotos" type="number" inputmode="decimal" value="0" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">其他开销：交通、快递、装帧升级等（元）</label>
+    <input id="qOther" type="number" inputmode="decimal" value="0" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d0c6;border-radius:6px;font-size:15px;margin-bottom:14px;">
+
+    <button onclick="calcQuote()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#a0622d;border:none;border-radius:8px;cursor:pointer;">算出成本与建议报价</button>
+    <div id="quoteOut" style="display:none;margin-top:14px;background:#f8f2e9;border:1px solid #e0d2ba;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;color:#4a3a22;"></div>
+  </div>
+
+  <!-- 模块三：去AI味与授权自查 -->
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#7a5230;margin-bottom:4px;">③ "去 AI 味"与授权自查清单</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">交稿前过一遍。前四条决定这本书像不像"你写的"，后两条决定这单生意会不会惹官司。六条全绿才能交稿。</div>
+    <div id="checkList"></div>
+    <div id="checkResult" style="margin-top:12px;font-size:14px;color:#5f6a72;"></div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #e2ddd4;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.7;color:#8a949f;">
+    说明：本工具按公开报道整理计算口径（AI 辅助回忆录主流报价约 2000-5000 元、慰康智能 2880 元/4 万字档、带书号出版 3 万-8 万档；老人自付仅 5%-10%，下单主力为子女）。报价结果为参考区间，实际以与客户书面约定为准；涉及肖像、隐私与著作权的条款建议咨询专业人士。所有数据仅保存在本页面，不上传任何服务器。
+  </div>
+
+</div>
+
+<script>
+function $(id){ return document.getElementById(id); }
+function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+
+var CH = [
+  {name:'第一章 · 童年与家乡', qs:['* 您出生在哪一年、哪个地方？那时候的家是什么样的？','家里几个孩子，您排行第几？谁对您影响最大？','小时候家里靠什么生活？您记得最清楚的一顿饭是什么？','* 小时候最快乐和最害怕的事，各说一件？','您上学的第一天还记得吗？那时候的学校是什么样子？']},
+  {name:'第二章 · 求学与少年', qs:['* 读书读到什么时候？最喜欢哪门课、哪位老师？','少年时代有什么榜样或者想成为的人？','那时候的课余时间怎么过？有什么爱好保留到了现在？','有没有一件当时觉得天大、现在想来很有意思的事？']},
+  {name:'第三章 · 工作与奋斗', qs:['* 第一份工作是怎么找到的？第一个月工资多少、花在了哪里？','{job} 这一行，您干了几十年，最难的一年是哪年？','有没有一位带您入行的师傅或同事？讲讲他/她的故事。','* 工作里最自豪的一件事是什么？']}
+  ,
+  {name:'第四章 · 成家与家庭', qs:['* 和老伴是怎么认识的？第一次见面在什么场合？','孩子们出生的时候，您在产房/门外在想什么？','家里最困难的那段日子，是怎么一起扛过来的？','您觉得您和孩子们最像的地方是什么？']},
+  {name:'第五章 · 晚年与心愿', qs:['* 这一辈子，您觉得哪一步走对了？哪一步想重来？','如果给年轻时的自己带一句话，您想说什么？','* 有没有什么事，一直想告诉孩子们却没说出口？','往后最想过什么样的日子？还有什么心愿？']}
+];
+
+function genOutline(){
+  var era=$('pEra').value.trim(), job=$('pJob').value.trim(),
+      fam=$('pFam').value.trim(), dia=$('pDialect').value.trim();
+  if(!era||!job){ alert('把带 * 的两项填上：年代和职业'); return; }
+  var lines=[];
+  lines.push('【回忆录访谈提纲】'+era+' · '+job+(dia?' · 注意保留'+dia+'原话':''));
+  if(fam) lines.push('（结合经历定制：'+fam+'）');
+  lines.push('');
+  for(var i=0;i<CH.length;i++){
+    lines.push('■ '+CH[i].name);
+    for(var j=0;j<CH[i].qs.length;j++){
+      var q=CH[i].qs[j].replace('{job}',job);
+      lines.push(q);
+    }
+    lines.push('');
+  }
+  lines.push('访谈备忘：');
+  lines.push('· 每次访谈先闲聊十分钟再开机，老人放松了才有细节；');
+  lines.push('· 带着老照片问，比空问"你记得吗"有效十倍；');
+  lines.push((dia?'· 用'+dia+'提问，原话里的口头禅和方言词是成书的魂，转写后不要"翻译"掉；':'· 老人的口头禅和方言词是成书的魂，转写后不要"翻译"掉；'));
+  lines.push('· 录音当场备份两份，回家 40 分钟内完成 AI 转写（人工要 8 小时的活）。');
+  $('outlineOut').innerHTML=lines.join('<br>');
+  $('outlineOut').style.display='block';
+  $('outlineCopyBtn').style.display='block';
+}
+
+function calcQuote(){
+  var s=parseFloat($('qSessions').value), h=parseFloat($('qHours').value),
+      wage=parseFloat($('qWage').value), tools=parseFloat($('qTools').value)||0,
+      unit=parseFloat($('qUnit').value), copies=parseFloat($('qCopies').value),
+      photos=parseFloat($('qPhotos').value)||0, other=parseFloat($('qOther').value)||0;
+  if(isNaN(s)||s<=0||isNaN(h)||h<=0||isNaN(wage)||wage<=0||isNaN(unit)||unit<=0||isNaN(copies)||copies<=0){
+    alert('请把带 * 的项目填完整，数值需大于 0'); return;
+  }
+  var interviewHours=s*h;
+  var workHours=interviewHours*3;   // 访谈1小时≈转写核稿润色排版对接3小时（含AI提效）
+  var labor=workHours*wage;
+  var print=unit*copies;
+  var photoCost=photos*5;
+  var cost=labor+tools+print+photoCost+other;
+  var price=cost*1.35;
+  var lines=[];
+  lines.push('【这一单的账】');
+  lines.push('访谈 '+s+' 次 × '+h+' 小时 = '+money(interviewHours)+' 小时；含核稿润色约 '+money(workHours)+' 小时');
+  lines.push('− 人工 '+money(labor)+' 元（时薪 '+money(wage)+' 元）');
+  if(tools>0) lines.push('− AI 工具 '+money(tools)+' 元');
+  lines.push('− 印刷 '+money(print)+' 元（'+copies+' 本 × '+money(unit)+' 元）');
+  if(photoCost>0) lines.push('− 老照片修复 '+money(photoCost)+' 元（'+photos+' 张）');
+  if(other>0) lines.push('− 其他 '+money(other)+' 元');
+  lines.push('＝ 成本合计 '+money(cost)+' 元');
+  lines.push('');
+  lines.push('建议报价：'+money(price)+' 元（成本 × 1.35）');
+  var band = price<2000
+    ? '低于 2000 元主流价格带下限——你的报价有竞争力，但别再让利了：再低就对不起你的时间。'
+    : (price<=5000
+      ? '正好落在 2000-5000 元主流价格带（AI 辅助档），定价合理，理直气壮地报。'
+      : '高于 5000 元主流价格带——要么你提供的是出版级服务（那对标 3 万-8 万档去谈），要么检查工时和印刷是不是填多了。');
+  lines.push(band);
+  lines.push('');
+  lines.push('提醒：掏钱的多数是子女（老人自付仅 5%-10%），报价单和交付物按"一份心意"来设计——两本精装、一支视频，比降价一百块更打动人。');
+  $('quoteOut').innerHTML=lines.join('<br>');
+  $('quoteOut').style.display='block';
+}
+
+var CHECKS=[
+  '口头禅、方言词、称呼原样保留——AI 润色不许"翻译"掉这些（这是去 AI 味的第一条）。',
+  '所有时间、人名、地名、事件经过 100% 人工核验——AI 初稿会一本正经地编细节。',
+  '至少保留三段 AI 写不出来的原话：带情绪、带停顿、带笑声的那几句。',
+  '全文通读一遍，删掉排比句和"岁月的长河"——那是 AI 味最重的地方。',
+  '已签书面协议：明确素材使用权、回忆录著作权归属、AI 处理范围与数据销毁时限。',
+  '老照片修复和音视频已获本人（或监护人）书面授权，子女代签需老人知情确认。'
+];
+function renderChecks(){
+  var html='';
+  for(var i=0;i<CHECKS.length;i++){
+    html+='<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #eee7db;font-size:14px;line-height:1.6;color:#33302b;cursor:pointer;">'
+        +'<input type="checkbox" class="ck" onchange="checkCount()" style="margin-top:3px;flex:none;">'
+        +'<span>'+CHECKS[i]+'</span></label>';
+  }
+  $('checkList').innerHTML=html;
+}
+function checkCount(){
+  var all=document.querySelectorAll('.ck'), done=document.querySelectorAll('.ck:checked').length;
+  $('checkResult').innerHTML = done===all.length
+    ? '<span style="color:#3d9a5f;font-weight:600;">✓ 六条全过——这本书可以交稿了。</span>'
+    : '已过 '+done+'/6 条。没过的那条，就是客户以后找回来的理由。';
+}
+
+function copyText(outId, btnId){
+  var node=$(outId);
+  var text=node.innerText;
+  var btn=$(btnId);
+  function ok(){ btn.textContent='已复制'; setTimeout(function(){ btn.textContent='复制提纲全文'; },2000); }
+  function fail(){ btn.textContent='复制未成功，请长按手动复制'; setTimeout(function(){ btn.textContent='复制提纲全文'; },2000); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok, function(){ legacy(); });
+  } else { legacy(); }
+  function legacy(){
+    try{
+      var range=document.createRange(); range.selectNodeContents(node);
+      var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      var done=document.execCommand('copy'); sel.removeAllRanges();
+      done?ok():fail();
+    }catch(e){ fail(); }
+  }
+}
+
+renderChecks();
+</script>
+</body>
+</html>
