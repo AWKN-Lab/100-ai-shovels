@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="background-color:#f1f4f8;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第11期·简历优化·公众号成稿</title>
+</head>
+<body data-visualization-style="general-editorial" style="margin:0;background-color:#f1f4f8;color:#2c3440;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+
+<!-- 设计判断：锚点=招聘季的冷静与机器筛选的秩序感；主色取藏蓝 #1f3a5f 与浅灰蓝底 #f1f4f8，点缀青色。成稿卡片为公众号白底。 -->
+
+<div style="max-width:640px;margin:0 auto;padding:20px 16px 48px;">
+  <!-- 操作区（不属于正文，不会被复制） -->
+  <div style="background:#ffffff;border:1px solid #d5dde8;border-radius:10px;padding:18px 16px;margin-bottom:20px;box-shadow:0 2px 10px rgba(31,58,95,0.08);">
+    <div style="font-size:13px;letter-spacing:2px;color:#1f3a5f;margin-bottom:8px;">公众号成稿 · 第 11 期</div>
+    <div style="font-size:15px;line-height:1.6;color:#5a6472;margin-bottom:14px;">点下面按钮复制全文 → 打开公众号后台新建图文 → 正文区粘贴，微调封面即可发布。图片若粘贴失败：在下方长按（手机）或右键（电脑）另存图片，到草稿箱手动插入原位。</div>
+    <button id="copyBtn" onclick="copyArticle()" style="width:100%;padding:14px 0;font-size:17px;font-weight:600;color:#ffffff;background:#1f3a5f;border:none;border-radius:8px;cursor:pointer;">一键复制全文</button>
+    <div id="copyTip" style="display:none;margin-top:10px;font-size:14px;color:#3d9a5f;text-align:center;"></div>
+  </div>
+
+  <!-- 正文（复制区域，全部内联样式，适配公众号编辑器） -->
+  <div id="article" style="background:#ffffff;color:#2b2b2b;border-radius:10px;padding:26px 20px 30px;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+
+    <section style="text-align:center;margin-bottom:18px;">
+      <p style="margin:0 0 10px;font-size:13px;letter-spacing:3px;color:#1f3a5f;">用 AI 重做 100 个小生意 · 第 11 个</p>
+      <h1 style="margin:0;font-size:22px;line-height:1.4;color:#14263e;">投了100份简历没回音？先看看机器怎么刷掉你</h1>
+    </section>
+
+    <div data-image-unit data-image-state="available" style="margin:0 0 22px;">
+      <div data-image-region style="margin:0;">
+        <img src="images/hero.jpg" alt="招聘会现场人群" style="display:block;width:100%;height:auto;border-radius:4px;">
+      </div>
+      <p style="margin:6px 0 0;font-size:12px;color:#9aa3ad;text-align:center;">招聘会里人山人海，但你的简历第一站不是人（图源网络素材）</p>
+    </div>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">春招季投简历，很多人有过这种体验：一份简历改了又改，投出去几十上百份，回音寥寥。你以为是经验不够、学校不行，其实你的简历很可能压根没被人看过——它先被机器看了一遍，然后被机器刷掉了。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">这不是玄学，是正在发生的事实。北森发布的报告显示，<strong>近九成企业在初筛环节引入了 AI 评估工具</strong>，用 AI 面试官的企业数量一年涨了 4 倍；前程无忧《2026 校园招聘白皮书》的数据是，65.3% 的企业在校园招聘中用上了 AI 工具，其中 AI 简历筛选占 31.8%，超过七成企业认为它明显缩短了初筛时间。另一边，全球行业研究机构估算，<strong>约 60% 的求职申请会被自动化工具过滤掉</strong>，三分之二左右的公司在用自动跟踪系统筛人。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">机器筛人怎么筛？核心是关键词匹配：岗位要求里写"数据分析"，你的简历里得出现"数据分析"和它背后的工具名；JD 里写"独立负责"，你写"参与协助"，机器就可能给你打低分。格式也是雷区：花哨的表格、照片、图形化排版，机器解析不了，直接扣分甚至读不出来。很多人简历写得"好看"，恰恰是给机器看的反面。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;"><strong>于是"改简历"这门老手艺，被机器重新定了一次价。</strong></p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">这门生意比你想的大得多。全球简历写作服务市场 2025 年约 <strong>25.5 亿美元</strong>，预计 2035 年翻倍到 57.6 亿；其中约 45% 的从业者像你我一样的自由职业者。国内的价格带也拉开了：招聘平台官方的简历优化套餐，按工作年限分档，<strong>388 元到 888 元</strong>（猎聘官方定价 398/498/698/898 元四档）；个人接单更灵活，只改一次几十到一百多元，深度优化能收到上千元。同一份简历，改一遍和陪跑一遍，价差十几倍。</p>
+
+    <div data-image-unit data-image-state="available" style="margin:0 0 22px;">
+      <div data-image-region style="margin:0;">
+        <img src="images/img2.jpg" alt="面试官与求职者对坐" style="display:block;width:100%;height:auto;border-radius:4px;">
+      </div>
+      <p style="margin:6px 0 0;font-size:12px;color:#9aa3ad;text-align:center;">能坐到这张桌子前，简历已经先赢了一轮机器（图源网络素材）</p>
+    </div>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;"><strong>谁在买单？答案是"最急的那批人"。</strong>前程无忧的调查显示，超过 86% 的 2026 届毕业生在春招里用过生成式 AI——他们一边用 AI 写简历，一边面对用 AI 筛简历的企业，一场"机器对机器"的军备竞赛已经开打。有个研究结论很有意思：主流大模型有 67% 到 82% 的"自我偏好率"，用和雇主同一套 AI 系统润色过的简历，入围概率能高出 23% 到 60%。应届生之外，第二个客群是跳槽的人——他们预算更足，要的不是改错别字，是"帮我过机器这关"。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;"><strong>普通人怎么起步？先说清楚三件事。</strong></p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">一、<strong>你的核心资产是"懂 JD"，不是文笔。</strong>接单前先学会拆岗位描述：把 JD 里的硬性关键词列出来，对照简历逐条核对——缺词补词（前提是经历真实）、量化成果、删掉机器读不了的花哨格式。这套动作你练熟了，服务才有底气。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">二、<strong>把丑话写进接单五要素。</strong>接单前和客户对清楚五件事：交付物是什么（改后简历+修改说明）、可以改几轮、只基于真实经历改写、简历里的个人信息怎么保管、以及最重要的一条——<strong>不承诺面试结果</strong>。行业里"求职陪跑"收费数千到上万元的乱象已经被媒体点名，你把五要素写进聊天记录，反而是竞争力。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">三、<strong>红线只有一条：不碰"包装"。</strong>改写是把真实经历讲清楚，包装是编造经历、虚构头衔、承诺"包过背调"——后者媒体已经报道过翻车案例，企业背调一查一个准，37.8% 的受访企业认为求职中的 AI 作弊在增加。这门生意的长期客户全靠口碑，一次造假砸的是整个招牌。</p>
+
+    <div data-image-unit data-image-state="available" style="margin:0 0 22px;">
+      <div data-image-region style="margin:0;">
+        <img src="images/img3.jpg" alt="求职者在招聘会摊位前填写简历" style="display:block;width:100%;height:auto;border-radius:4px;">
+      </div>
+      <p style="margin:6px 0 0;font-size:12px;color:#9aa3ad;text-align:center;">机器筛人的时代，会"讲经历"比会"写简历"更值钱（图源网络素材）</p>
+    </div>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">所以第 11 把铲子，我做的是「简历诊断与接单报价工作台」：第一格按机器筛选的规则给你一张自查清单——关键词对照 JD、量化成果、格式排雷，逐条勾完就知道简历卡在哪；第二格是接单报价计算器，按客户工龄档位乘上服务深度（只改一遍/加通话/全程陪跑），算出建议报价，对照市场 388-888 元的套餐档；第三格是接单五要素与红线自查，六条全绿才建议开单。</p>
+
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#2b2b2b;">工具随文免费送，点开就能用。</p>
+
+    <p style="margin:0 0 22px;font-size:16px;line-height:1.75;color:#2b2b2b;">最后留一个细节：人社部等四部门已经印发《"人工智能＋人社"实施意见》，AI 进招聘流程只会更深、不会倒退。机器筛人的时代，简历这门手艺不会消失，只会更值钱——因为帮人"被看见"，永远有人愿意付钱。下一期，我们继续拆一门"帮人过关"的生意，不过这次要过关的不是简历，是人。</p>
+
+    <p style="margin:0 0 22px;font-size:16px;line-height:1.75;color:#2b2b2b;">照例留一个问题，一句话就能答：<strong>你投简历最久的一次，多久没等到回音？</strong>评论区聊聊，我每条都看。</p>
+
+    <section style="margin-top:26px;padding-top:16px;border-top:1px solid #dfe5ee;">
+      <p style="margin:0 0 8px;font-size:13px;letter-spacing:2px;color:#8a949f;">站在开源上</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">这把铲子做之前搜遍了 GitHub：以"resume checker""ATS keywords""resume pricing"等关键词检索，有关键词比对和解析类项目，但没有按国内接单场景（机器筛选自查 + 按工龄与服务深度的报价核算 + 接单五要素合规自查）组合成完整工具链的开源方案。本铲子保持自有——如果你知道有现成方案，欢迎留言补充。</p>
+    </section>
+
+    <section style="margin-top:26px;padding-top:16px;border-top:1px solid #dfe5ee;">
+      <p style="margin:0 0 8px;font-size:13px;letter-spacing:2px;color:#8a949f;">来源</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">超 86% 的 2026 届毕业生春招用过生成式 AI；北森报告近九成企业初筛引入 AI 评估工具、AI 面试官企业数同比增 4 倍；主流模型自我偏好率 67%-82%、用与雇主相同 AI 系统的候选人入围概率高 23%-60%；37.8% 受访企业认为 AI 作弊增加；人社部等四部门《"人工智能＋人社"实施意见》：中工网报道（2026-12-03）</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">前程无忧《2026 校园招聘白皮书》：65.3% 企业校招引入 AI 工具（较 2024 提升 12.7 个百分点）、AI 简历筛选占 31.8%、73.5% 企业认为 AI 简历筛选明显缩短初筛时间：证券时报报道（2026-12-01）</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">全球简历写作服务市场 2025 年 25.5 亿美元、2026 年 27.6 亿、2035 年 57.6 亿（CAGR 8.5%）；约 60% 申请被自动化工具过滤；约 66% 公司使用自动跟踪系统；自由简历写手约占 45%：Global Growth Insights（2026-04-24）</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">招聘平台简历优化套餐约 388-888 元按工龄分档；个人接单几十到上千元、只改一次约 130 元；接单五要素（交付物/沟通修改次数/真实性/隐私/不承诺结果）：极客豌豆整理（2026-12-14）</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">猎聘官方简历优化定价 398/498/698/898 元按工龄分档：猎聘官网（2026-12 查询）</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#8a949f;">"求职陪跑"收费数千至上万元、付费实习 2-4 万、简历"包装"造假承诺过背调：南方都市报/东方财富报道（2026-11-26）</p>
+    </section>
+
+  </div>
+</div>
+
+<script>
+function showTip(text, ok) {
+  var tip = document.getElementById('copyTip');
+  tip.textContent = text;
+  tip.style.color = ok ? '#3d9a5f' : '#1f3a5f';
+  tip.style.display = 'block';
+}
+async function copyArticle() {
+  var node = document.getElementById('article');
+  var html = node.innerHTML;
+  var plain = node.innerText;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], {type: 'text/html'}),
+        'text/plain': new Blob([plain], {type: 'text/plain'})
+      })]);
+      showTip('已复制富文本，去公众号后台粘贴即可', true);
+      return;
+    }
+    throw new Error('no clipboard api');
+  } catch (e) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      var ok = document.execCommand('copy');
+      sel.removeAllRanges();
+      if (ok) { showTip('已复制（兼容模式），去公众号后台粘贴即可', true); return; }
+      throw new Error('execCommand failed');
+    } catch (e2) {
+      showTip('复制未成功：请长按正文手动全选复制', false);
+    }
+  }
+}
+</script>
+</body>
+</html>

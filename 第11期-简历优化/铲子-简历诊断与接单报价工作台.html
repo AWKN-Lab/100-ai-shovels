@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简历诊断与接单报价工作台 · 第11期铲子</title>
+</head>
+<body style="margin:0;background:#f1f4f8;color:#2c3440;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+<div style="max-width:640px;margin:0 auto;padding:20px 16px 48px;">
+
+  <div style="background:#1f3a5f;border-radius:12px;padding:22px 18px;color:#ffffff;margin-bottom:16px;">
+    <div style="font-size:12px;letter-spacing:3px;opacity:.8;margin-bottom:6px;">用 AI 重做 100 个小生意 · 第 11 期铲子</div>
+    <div style="font-size:21px;font-weight:700;line-height:1.35;">简历诊断与接单报价工作台</div>
+    <div style="font-size:13px;opacity:.9;margin-top:8px;line-height:1.6;">接一单简历优化：先用机器筛选规则自查简历卡在哪，再按工龄和服务深度算出报价，最后过一遍接单五要素与红线。数据只在你的手机里，不上传。</div>
+  </div>
+
+  <!-- 模块一：简历诊断自查 -->
+  <div style="background:#ffffff;border:1px solid #d5dde8;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1f3a5f;margin-bottom:4px;">① 简历诊断自查（机器筛选视角）</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">近九成企业初筛引入了 AI 评估工具，约 60% 的申请被自动化系统过滤。按机器的筛法逐条勾检，没勾上的就是简历被刷的原因。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">目标岗位的 JD 原文（粘贴关键要求，用于对照关键词）</label>
+    <textarea id="dJd" rows="3" placeholder="例：负责数据分析，熟练使用 SQL 和 Python，独立推进过跨部门项目…" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9d2de;border-radius:6px;font-size:14px;margin-bottom:10px;"></textarea>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">简历正文（粘贴纯文本，对照后不留存）</label>
+    <textarea id="dResume" rows="3" placeholder="例：参与部门报表整理，协助完成周报…" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9d2de;border-radius:6px;font-size:14px;margin-bottom:14px;"></textarea>
+
+    <button onclick="runDiagnose()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#1f3a5f;border:none;border-radius:8px;cursor:pointer;">对照 JD 逐条诊断</button>
+    <div id="diagOut" style="display:none;margin-top:14px;background:#eef2f8;border:1px solid #c9d2de;border-radius:8px;padding:14px;font-size:13.5px;line-height:1.9;color:#22314a;"></div>
+
+    <div style="margin-top:16px;border-top:1px dashed #dfe5ee;padding-top:12px;">
+      <div style="font-size:14px;font-weight:600;color:#1f3a5f;margin-bottom:6px;">机器筛选硬规则自查（逐条勾）</div>
+      <div id="diagCheckList"></div>
+      <div id="diagCheckResult" style="margin-top:10px;font-size:14px;color:#5f6a72;"></div>
+    </div>
+  </div>
+
+  <!-- 模块二：接单报价计算器 -->
+  <div style="background:#ffffff;border:1px solid #d5dde8;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1f3a5f;margin-bottom:4px;">② 接单报价计算器</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">市场参照：招聘平台官方套餐按工龄分档 388-888 元（猎聘 398/498/698/898 四档）；个人接单只改一次几十到一百多元，深度优化可到上千元。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 客户工龄档位</label>
+    <select id="qTier" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9d2de;border-radius:6px;font-size:15px;margin-bottom:10px;">
+      <option value="0-3">应届 / 0-3 年（平台档 388 元）</option>
+      <option value="3-5">3-5 年（平台档 498 元）</option>
+      <option value="5-10">5-10 年（平台档 698 元）</option>
+      <option value="10+">10 年以上 / 管理岗（平台档 898 元）</option>
+    </select>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 服务深度</label>
+    <select id="qDepth" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9d2de;border-radius:6px;font-size:15px;margin-bottom:10px;">
+      <option value="1">只改一遍（无通话，1 轮修改）</option>
+      <option value="1.5">改一遍 + 30 分钟通话（2 轮修改）</option>
+      <option value="2.2">深度陪跑（改简历 + 求职建议 + 3 轮修改）</option>
+    </select>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 预计投入工时（小时，含读 JD、改写、沟通）</label>
+    <input id="qHours" type="number" inputmode="decimal" placeholder="例：3" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9d2de;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">你的期望时薪（元/小时）</label>
+    <input id="qWage" type="number" inputmode="decimal" value="80" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9d2de;border-radius:6px;font-size:15px;margin-bottom:14px;">
+
+    <button onclick="calcPrice()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#2e5e8c;border:none;border-radius:8px;cursor:pointer;">算出建议报价</button>
+    <div id="priceOut" style="display:none;margin-top:14px;background:#eef2f8;border:1px solid #c9d2de;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;color:#22314a;"></div>
+  </div>
+
+  <!-- 模块三：接单五要素与红线自查 -->
+  <div style="background:#ffffff;border:1px solid #d5dde8;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1f3a5f;margin-bottom:4px;">③ 接单五要素与红线自查</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">开单前过一遍。前五条是接单五要素，最后一条是红线。六条全绿才能接单。</div>
+    <div id="riskList"></div>
+    <div id="riskResult" style="margin-top:12px;font-size:14px;color:#5f6a72;"></div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d5dde8;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.7;color:#8a949f;">
+    说明：本工具按公开报道整理计算口径（近九成企业初筛引入 AI 评估工具、约 60% 申请被自动化过滤；平台套餐 388-888 元按工龄分档；个人接单几十到上千元）。报价结果为参考区间，实际以与客户约定为准；简历含个人敏感信息，诊断对照仅在本页面完成，请勿上传任何服务器。改写只基于真实经历，不提供任何"包装""保过"服务。
+  </div>
+
+</div>
+
+<script>
+function $(id){ return document.getElementById(id); }
+function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+
+function runDiagnose(){
+  var jd=$('dJd').value, resume=$('dResume').value;
+  if(!jd.trim()||!resume.trim()){ alert('把 JD 和简历都贴进来再诊断'); return; }
+  var kws=[];
+  jd.split(/[^0-9A-Za-z\u4e00-\u9fa5+#]+/).forEach(function(w){
+    if(w.length>=2 && kws.indexOf(w)<0 && resume.indexOf(w)<0) kws.push(w);
+  });
+  kws=kws.slice(0,12);
+  var lines=[];
+  lines.push('【关键词对照】');
+  if(kws.length===0){
+    lines.push('JD 里的关键词在简历中都能找到——关键词这关过了。');
+  }else{
+    lines.push('JD 提到、但简历里没出现的词（'+kws.length+' 个）：'+kws.join('、'));
+    lines.push('处理原则：真实做过的，换用 JD 的措辞写进去；没做过的，不要编——那是下一节的"包装"红线。');
+  }
+  lines.push('');
+  lines.push('【机器怎么读你的简历】');
+  lines.push('· 关键词要原词出现：JD 写"独立负责"，你写"参与协助"就可能被降权；');
+  lines.push('· 成果要带数字：把"负责公众号"改成"运营公众号，6 个月涨粉 1.2 万"；');
+  lines.push('· 格式做减法：照片、表格、图形化排版机器解析不了，纯文本流最稳；');
+  lines.push('· 一份简历对一个岗位：海投同版简历，等于把匹配度交给运气。');
+  $('diagOut').innerHTML=lines.join('<br>');
+  $('diagOut').style.display='block';
+}
+
+var DCHECKS=[
+  'JD 关键词已逐条对照，真实做过的都用了 JD 原词。',
+  '每段经历至少有一个量化成果（数字、百分比、时间）。'
+];
+var DCHECKS2=[
+  '格式纯文本流：无照片、无表格、无图形化排版，机器能完整解析。',
+  '一岗一版：投递的每个岗位都有对应调整版，不是同一份海投。',
+  '文件名规范：姓名-岗位-工作年限，PDF 格式，机器和人都能一眼认出。'
+];
+function renderDiagChecks(){
+  var html='';
+  DCHECKS.concat(DCHECKS2).forEach(function(t){
+    html+='<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #e6ebf2;font-size:14px;line-height:1.6;color:#2c3440;cursor:pointer;">'
+        +'<input type="checkbox" class="dck" onchange="diagCount()" style="margin-top:3px;flex:none;">'
+        +'<span>'+t+'</span></label>';
+  });
+  $('diagCheckList').innerHTML=html;
+}
+function diagCount(){
+  var all=document.querySelectorAll('.dck'), done=document.querySelectorAll('.dck:checked').length;
+  $('diagCheckResult').innerHTML = done===all.length
+    ? '<span style="color:#3d9a5f;font-weight:600;">✓ 五条全过——这份简历可以放心投了。</span>'
+    : '已过 '+done+'/5 条。没勾的那条，就是机器刷掉你的理由。';
+}
+
+var TIERS={'0-3':388,'3-5':498,'5-10':698,'10+':898};
+function calcPrice(){
+  var tier=$('qTier').value, depth=parseFloat($('qDepth').value),
+      hours=parseFloat($('qHours').value), wage=parseFloat($('qWage').value);
+  if(isNaN(hours)||hours<=0||isNaN(wage)||wage<=0){ alert('请把工时和时薪填完整，数值需大于 0'); return; }
+  var base=TIERS[tier];
+  var labor=hours*wage;
+  var byCost=labor*1.5;
+  var byMarket=base*depth;
+  var price=Math.max(byCost, byMarket);
+  var lines=[];
+  lines.push('【这一单的账】');
+  lines.push('工龄档 '+tier+' 年 · 平台参照价 '+base+' 元 × 服务深度系数 '+depth+' ＝ 市场口径 '+money(byMarket)+' 元');
+  lines.push('投入 '+money(hours)+' 小时 × 时薪 '+money(wage)+' 元 × 1.5 ＝ 成本口径 '+money(byCost)+' 元');
+  lines.push('');
+  lines.push('建议报价：'+money(price)+' 元（两个口径取高者，别贱卖自己的时间）');
+  var band = price<150
+    ? '这个价接近"只改一次"的散单价——如果服务只有改一遍，合理；如果含通话和修改轮次，报低了。'
+    : (price<=900
+      ? '正好落在平台套餐 388-888 元的档位区间，定价有市场依据，理直气壮地报。'
+      : '高于平台套餐上限——你卖的是陪跑服务，对标的是"求职陪跑"数千元市场，但记住：不承诺结果，只承诺过程。');
+  lines.push(band);
+  $('priceOut').innerHTML=lines.join('<br>');
+  $('priceOut').style.display='block';
+}
+
+var RISKS=[
+  '交付物已说清：改后简历 + 逐条修改说明，交付格式和时间双方确认。',
+  '修改轮次已说清：改几轮、超轮次怎么计费，写进聊天记录或协议。',
+  '只基于真实经历改写：换措辞、理结构、补量化，不编造任何经历。',
+  '隐私已承诺：客户简历与个人信息仅用于本单，交付后按约定删除。',
+  '不承诺面试结果：只承诺服务过程和交付质量，offer 与背调结果不打包票。',
+  '红线确认：拒绝"包装"需求——虚构经历、伪造头衔、承诺包过背调的单子，加钱也不接。'
+];
+function renderRisks(){
+  var html='';
+  RISKS.forEach(function(t){
+    html+='<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #e6ebf2;font-size:14px;line-height:1.6;color:#2c3440;cursor:pointer;">'
+        +'<input type="checkbox" class="rck" onchange="riskCount()" style="margin-top:3px;flex:none;">'
+        +'<span>'+t+'</span></label>';
+  });
+  $('riskList').innerHTML=html;
+}
+function riskCount(){
+  var all=document.querySelectorAll('.rck'), done=document.querySelectorAll('.rck:checked').length;
+  $('riskResult').innerHTML = done===all.length
+    ? '<span style="color:#3d9a5f;font-weight:600;">✓ 六条全绿——这单可以接了。</span>'
+    : '已过 '+done+'/6 条。第六条是红线，前五条是口碑——差一条都别开单。';
+}
+
+function copyText(outId, btnId){
+  var node=$(outId);
+  var text=node.innerText;
+  var btn=$(btnId);
+  function ok(){ btn.textContent='已复制'; setTimeout(function(){ btn.textContent='复制诊断报告'; },2000); }
+  function fail(){ btn.textContent='复制未成功，请长按手动复制'; setTimeout(function(){ btn.textContent='复制诊断报告'; },2000); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok, function(){ legacy(); });
+  } else { legacy(); }
+  function legacy(){
+    try{
+      var range=document.createRange(); range.selectNodeContents(node);
+      var sel=window.getSelection(); sel.removeAllRanges();
+      var done=document.execCommand('copy'); sel.removeAllRanges();
+      done?ok():fail();
+    }catch(e){ fail(); }
+  }
+}
+
+renderDiagChecks();
+renderRisks();
+</script>
+</body>
+</html>
