@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面试陪练评分与接单工作台 · 第12期铲子</title>
+</head>
+<body style="margin:0;background:#f0f4f1;color:#2c3440;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+<div style="max-width:640px;margin:0 auto;padding:20px 16px 48px;">
+
+  <div style="background:#1e4d3b;border-radius:12px;padding:22px 18px;color:#ffffff;margin-bottom:16px;">
+    <div style="font-size:12px;letter-spacing:3px;opacity:.8;margin-bottom:6px;">用 AI 重做 100 个小生意 · 第 12 期铲子</div>
+    <div style="font-size:21px;font-weight:700;line-height:1.35;">面试陪练评分与接单工作台</div>
+    <div style="font-size:13px;opacity:.9;margin-top:8px;line-height:1.6;">接一单面试陪练：先按 AI 面试官的四层评分自查会挂在哪，再按服务深度算出报价，最后过一遍接单红线。数据只在你的手机里，不上传。</div>
+  </div>
+
+  <!-- 模块一：模拟面试自查清单 -->
+  <div style="background:#ffffff;border:1px solid #d3ddd6;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1e4d3b;margin-bottom:4px;">① 模拟面试自查（AI 面试官四层评分视角）</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">AI 面试官的评分大致是：语义分析 35%、逻辑结构 25%、关键词匹配 20%、情绪表达 20%。逐条勾检，没勾上的就是你被刷的理由。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">目标岗位的 JD 原文（粘贴关键要求，用于对照关键词）</label>
+    <textarea id="iJd" rows="3" placeholder="例：负责用户增长，熟悉数据分析，沟通表达能力强…" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5d1c9;border-radius:6px;font-size:14px;margin-bottom:10px;"></textarea>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">你的自我介绍或高频问题答案（粘贴纯文本，对照后不留存）</label>
+    <textarea id="iAns" rows="3" placeholder="例：面试官您好，我叫…我负责过公众号运营，半年涨粉 1.2 万…" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5d1c9;border-radius:6px;font-size:14px;margin-bottom:14px;"></textarea>
+
+    <button onclick="runScore()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#1e4d3b;border:none;border-radius:8px;cursor:pointer;">对照 JD 逐条诊断</button>
+    <div id="scoreOut" style="display:none;margin-top:14px;background:#eef4f0;border:1px solid #c5d1c9;border-radius:8px;padding:14px;font-size:13.5px;line-height:1.9;color:#22314a;"></div>
+
+    <div style="margin-top:16px;border-top:1px dashed #dfe5ee;padding-top:12px;">
+      <div style="font-size:14px;font-weight:600;color:#1e4d3b;margin-bottom:6px;">陪练五步自查（逐条勾）</div>
+      <div id="scoreCheckList"></div>
+      <div id="scoreCheckResult" style="margin-top:10px;font-size:14px;color:#5f6a72;"></div>
+    </div>
+  </div>
+
+  <!-- 模块二：陪练服务报价计算器 -->
+  <div style="background:#ffffff;border:1px solid #d3ddd6;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1e4d3b;margin-bottom:4px;">② 陪练服务报价计算器</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">市场参照：面试辅导 App 会员 58 元/月；平台官方面试辅导 299 元管 30 天；模拟面试套餐 272 元管 2 场、680 元管 5 场；全程陪跑数千元。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 服务深度</label>
+    <select id="pDepth" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5d1c9;border-radius:6px;font-size:15px;margin-bottom:10px;">
+      <option value="299,1">单次陪练（30-60 分钟，参照 299 元档）</option>
+      <option value="480,1.6">多轮陪练（3-5 场，参照 272-680 元套餐档）</option>
+      <option value="1500,2.5">全程陪跑（改简历+陪练+复盘，数千元市场）</option>
+    </select>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 预计投入时长（小时，含备课、陪练、复盘）</label>
+    <input id="pHours" type="number" inputmode="decimal" placeholder="例：2" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5d1c9;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">你的期望时薪（元/小时）</label>
+    <input id="pWage" type="number" inputmode="decimal" value="100" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5d1c9;border-radius:6px;font-size:15px;margin-bottom:14px;">
+
+    <button onclick="calcPrice()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#3a6b52;border:none;border-radius:8px;cursor:pointer;">算出建议报价</button>
+    <div id="priceOut" style="display:none;margin-top:14px;background:#eef4f0;border:1px solid #c5d1c9;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;color:#22314a;"></div>
+  </div>
+
+  <!-- 模块三：接单红线自查 -->
+  <div style="background:#ffffff;border:1px solid #d3ddd6;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#1e4d3b;margin-bottom:4px;">③ 接单红线自查</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">开单前过一遍。前五条是口碑，最后一条是红线。六条全绿才能接单。</div>
+    <div id="riskList"></div>
+    <div id="riskResult" style="margin-top:12px;font-size:14px;color:#5f6a72;"></div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d3ddd6;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.7;color:#8a949f;">
+    说明：本工具按公开报道整理计算口径（AI 面试官四层评分：语义 35%/逻辑 25%/关键词 20%/情绪 20%；面试辅导 299 元/30 天、模拟面试套餐 272-680 元、陪跑数千元）。报价结果为参考区间，实际以与客户约定为准；答案文本含个人信息，诊断对照仅在本页面完成，请勿上传任何服务器。陪练只教方法和陪练过程，不代面、不替答、不承诺 offer。
+  </div>
+
+</div>
+
+<script>
+function $(id){ return document.getElementById(id); }
+function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+
+function runScore(){
+  var jd=$('iJd').value, ans=$('iAns').value;
+  if(!jd.trim()||!ans.trim()){ alert('把 JD 和你的答案都贴进来再诊断'); return; }
+  var kws=[];
+  jd.split(/[^0-9A-Za-z\u4e00-\u9fa5+#]+/).forEach(function(w){
+    if(w.length>=2 && kws.indexOf(w)<0 && ans.indexOf(w)<0) kws.push(w);
+  });
+  kws=kws.slice(0,12);
+  var lines=[];
+  lines.push('【关键词前置检查】');
+  if(kws.length===0){
+    lines.push('JD 里的关键词在你的答案中都能找到——关键词这关过了。');
+  }else{
+    lines.push('JD 提到、但答案里没出现的词（'+kws.length+' 个）：'+kws.join('、'));
+    lines.push('处理原则：真实做过的，把 JD 原词放进自我介绍前 30 秒；没做过的，不要编——那是下一格的红线。');
+  }
+  lines.push('');
+  lines.push('【机器怎么听你说话】');
+  lines.push('· 语义 35%：回答要贴题，绕来绕去说不到点，机器全记着账；');
+  lines.push('· 逻辑 25%：每段经历按"背景—任务—行动—结果"讲（STAR 法则）；');
+  lines.push('· 关键词 20%：JD 硬词前置，别让机器等；');
+  lines.push('· 情绪 20%：语速每分钟 180-220 字，"嗯、那个"每分钟不超过 3 次。');
+  lines.push('· 提醒：背题背到关键词全中，真人面也会露馅——练的是表达，不是背稿。');
+  $('scoreOut').innerHTML=lines.join('<br>');
+  $('scoreOut').style.display='block';
+}
+
+var SCHECKS=[
+  '每段经历都用 STAR 结构讲：背景—任务—行动—结果，逻辑闭环。',
+  'JD 关键词已前置：硬词出现在自我介绍前 30 秒，真实做过的都用原词。',
+  '成果带数字：至少一个量化结果（金额、百分比、时长、规模）。',
+  '语速达标：每分钟 180-220 字，录音自测过一遍。'
+];
+var SCHECKS2=[
+  '语气词达标："嗯、那个"每分钟不超过 3 次，录音自测过一遍。',
+  '练完复盘：用 AI 面试工具录一遍，对照四层评分逐条改过。'
+];
+function renderScoreChecks(){
+  var html='';
+  SCHECKS.concat(SCHECKS2).forEach(function(t){
+    html+='<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #e6ebf2;font-size:14px;line-height:1.6;color:#2c3440;cursor:pointer;">'
+        +'<input type="checkbox" class="sck" onchange="scoreCount()" style="margin-top:3px;flex:none;">'
+        +'<span>'+t+'</span></label>';
+  });
+  $('scoreCheckList').innerHTML=html;
+}
+function scoreCount(){
+  var all=document.querySelectorAll('.sck'), done=document.querySelectorAll('.sck:checked').length;
+  $('scoreCheckResult').innerHTML = done===all.length
+    ? '<span style="color:#3d9a5f;font-weight:600;">✓ 五步全过——可以上场，也可以接陪练单了。</span>'
+    : '已过 '+done+'/6 条。没勾的那条，就是机器刷掉你的理由。';
+}
+
+function calcPrice(){
+  var dv=$('pDepth').value.split(','), base=parseFloat(dv[0]), depth=parseFloat(dv[1]),
+      hours=parseFloat($('pHours').value), wage=parseFloat($('pWage').value);
+  if(isNaN(hours)||hours<=0||isNaN(wage)||wage<=0){ alert('请把时长和时薪填完整，数值需大于 0'); return; }
+  var labor=hours*wage;
+  var byCost=labor*1.5;
+  var byMarket=base*depth;
+  var price=Math.max(byCost, byMarket);
+  var lines=[];
+  lines.push('【这一单的账】');
+  lines.push('服务深度系数 '+depth+' × 市场参照 '+base+' 元 ＝ 市场口径 '+money(byMarket)+' 元');
+  lines.push('投入 '+money(hours)+' 小时 × 时薪 '+money(wage)+' 元 × 1.5 ＝ 成本口径 '+money(byCost)+' 元');
+  lines.push('');
+  lines.push('建议报价：'+money(price)+' 元（两个口径取高者，别贱卖自己的时间）');
+  var band = price<150
+    ? '这个价接近单次散练价——如果服务只有 30 分钟陪练，合理；如果含复盘和改稿，报低了。'
+    : (price<=700
+      ? '正好落在市场 299-680 元的档位区间，定价有市场依据，理直气壮地报。'
+      : '高于套餐档上限——你卖的是全程陪跑，对标数千元市场，但记住：不承诺 offer，只承诺过程。');
+  lines.push(band);
+  $('priceOut').innerHTML=lines.join('<br>');
+  $('priceOut').style.display='block';
+}
+
+var RISKS=[
+  '交付物已说清：陪练时长、次数、复盘形式，双方确认并写进聊天记录。',
+  '修改轮次已说清：加练一场怎么计费，超时怎么算，提前讲明。',
+  '只教方法和陪练：提供题库、结构化表达和模拟对练，不代写面试稿让客户背。',
+  '隐私已承诺：客户的答案、录音与个人信息仅用于本单，交付后按约定删除。',
+  '不承诺 offer：只承诺陪练过程和服务质量，面试结果不打包票。',
+  '红线确认：拒绝越线需求——虚构内推、承诺包过、包装假经历的单子，加钱也不接。'
+];
+function renderRisks(){
+  var html='';
+  RISKS.forEach(function(t){
+    html+='<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #e6ebf2;font-size:14px;line-height:1.6;color:#2c3440;cursor:pointer;">'
+        +'<input type="checkbox" class="rck" onchange="riskCount()" style="margin-top:3px;flex:none;">'
+        +'<span>'+t+'</span></label>';
+  });
+  $('riskList').innerHTML=html;
+}
+function riskCount(){
+  var all=document.querySelectorAll('.rck'), done=document.querySelectorAll('.rck:checked').length;
+  $('riskResult').innerHTML = done===all.length
+    ? '<span style="color:#3d9a5f;font-weight:600;">✓ 六条全绿——这单可以接了。</span>'
+    : '已过 '+done+'/6 条。第六条是红线，前五条是口碑——差一条都别开单。';
+}
+
+renderScoreChecks();
+renderRisks();
+</script>
+</body>
+</html>
