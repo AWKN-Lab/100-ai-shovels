@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谈薪准备与接单工作台 · 第13期铲子</title>
+</head>
+<body style="margin:0;background:#f7f2ec;color:#2c3440;font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;">
+<div style="max-width:640px;margin:0 auto;padding:20px 16px 48px;">
+
+  <div style="background:#7a2e35;border-radius:12px;padding:22px 18px;color:#ffffff;margin-bottom:16px;">
+    <div style="font-size:12px;letter-spacing:3px;opacity:.8;margin-bottom:6px;">用 AI 重做 100 个小生意 · 第 13 期铲子</div>
+    <div style="font-size:21px;font-weight:700;line-height:1.35;">谈薪准备与接单工作台</div>
+    <div style="font-size:13px;opacity:.9;margin-top:8px;line-height:1.6;">接电话之前：先把市场锚点和可谈项填成一张底牌清单，再用复利口径算出"开口值多少钱"，最后过一遍接单红线。数据只在你的手机里，不上传。</div>
+  </div>
+
+  <!-- 模块一：谈薪准备清单 -->
+  <div style="background:#ffffff;border:1px solid #e0d5c8;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#7a2e35;margin-bottom:4px;">① 谈薪准备清单（开口前填完）</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">约 40% 的招聘失利源于薪资预期不匹配——你不知道市场价，就只好被定价。三步填完，生成你的底牌清单。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 城市 + 行业 + 岗位</label>
+    <input id="nRole" type="text" placeholder="例：上海 · 互联网 · 产品经理（5 年）" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5c6b2;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 市场锚点：同岗位薪酬区间（查 2-3 个来源，填区间）</label>
+    <input id="nRange" type="text" placeholder="例：18K - 26K（来源：薪酬报告 + 招聘平台同岗在招）" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5c6b2;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 期望报价（报区间，上限留出让步空间）</label>
+    <input id="nAsk" type="text" placeholder="例：22K - 25K" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5c6b2;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 底线价（低于这个数就走人，写下来才守得住）</label>
+    <input id="nFloor" type="text" placeholder="例：20K，或 19K + 混合办公" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5c6b2;border-radius:6px;font-size:15px;margin-bottom:14px;">
+
+    <div style="font-size:14px;font-weight:600;color:#7a2e35;margin-bottom:6px;">可谈项清单（现金谈不动时，逐项勾你能开口要的）</div>
+    <div id="tradeList"></div>
+
+    <button onclick="genCard()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#7a2e35;border:none;border-radius:8px;cursor:pointer;margin-top:14px;">生成我的底牌清单</button>
+    <div id="cardOut" style="display:none;margin-top:14px;background:#f4ece4;border:1px solid #d5c6b2;border-radius:8px;padding:14px;font-size:13.5px;line-height:1.9;color:#22314a;"></div>
+  </div>
+
+  <!-- 模块二：谈薪收益计算器 -->
+  <div style="background:#ffffff;border:1px solid #e0d5c8;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#7a2e35;margin-bottom:4px;">② 谈薪收益计算器（复利口径）</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">哈佛 Babcock 教授的案例：10 万美元的 offer 谈到 11.5 万，按每年加薪 3%、投资回报 3% 复利，到退休多赚超 150 万美元。填你的数字，看看开口值多少。</div>
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 当前年薪（万元，或 offer 年薪）</label>
+    <input id="cSalary" type="number" inputmode="decimal" placeholder="例：30" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5c6b2;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 谈成的涨幅（%）</label>
+    <input id="cRaise" type="number" inputmode="decimal" placeholder="例：15（谈成 15% 就是 30 万变 34.5 万）" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5c6b2;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">* 还要工作多少年（到退休）</label>
+    <input id="cYears" type="number" inputmode="numeric" placeholder="例：30" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5c6b2;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">年度加薪率（%，默认 3）</label>
+    <input id="cGrowth" type="number" inputmode="decimal" value="3" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5c6b2;border-radius:6px;font-size:15px;margin-bottom:10px;">
+
+    <label style="display:block;font-size:13px;color:#5f6a72;margin-bottom:4px;">差额的年投资回报（%，默认 3）</label>
+    <input id="cReturn" type="number" inputmode="decimal" value="3" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5c6b2;border-radius:6px;font-size:15px;margin-bottom:14px;">
+
+    <button onclick="calcGain()" style="width:100%;padding:13px 0;font-size:16px;font-weight:600;color:#fff;background:#a8842c;border:none;border-radius:8px;cursor:pointer;">算算开口值多少钱</button>
+    <div id="gainOut" style="display:none;margin-top:14px;background:#f4ece4;border:1px solid #d5c6b2;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;color:#22314a;"></div>
+  </div>
+
+  <!-- 模块三：接单红线自查 -->
+  <div style="background:#ffffff;border:1px solid #e0d5c8;border-radius:10px;padding:18px 16px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:700;color:#7a2e35;margin-bottom:4px;">③ 接单红线自查</div>
+    <div style="font-size:13px;color:#8a949f;margin-bottom:14px;">开单前过一遍。前五条是口碑，最后一条是红线。六条全绿才能接单。</div>
+    <div id="riskList"></div>
+    <div id="riskResult" style="margin-top:12px;font-size:14px;color:#5f6a72;"></div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #e0d5c8;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.7;color:#8a949f;">
+    说明：本工具按公开资料整理计算口径（哈佛 PON：撤 offer 比例约 6%、候选人感知风险高 33%、Babcock 复利案例年涨 3%+投资 3%；RGF：约 40% 招聘失利源于薪资预期不匹配、混合办公 40% 成首要灵活福利）。计算结果为演示口径的估算，不构成任何薪酬承诺或投资建议；清单内容含个人求职信息，仅在本页面生成，请勿上传任何服务器。谈薪辅导只教方法、陪练和复盘，不代谈、不承诺涨薪幅度、不教虚构 offer。
+  </div>
+
+</div>
+
+<script>
+function $(id){ return document.getElementById(id); }
+function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+
+var TRADES=[
+  '签字费 / 签约奖金（一次性，好谈过底薪）',
+  '混合办公 / 远程天数（40% 雇主的首要灵活福利）',
+  '年假天数（比法定多几天，写进合同才算数）',
+  '职级 / 头衔（影响下一份工作的起点）',
+  '培训预算 / 证书报销',
+  '年终奖的考核口径（写清比例和发放条件）'
+];
+function renderTrades(){
+  var html='';
+  TRADES.forEach(function(t){
+    html+='<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #ece2d4;font-size:14px;line-height:1.6;color:#2c3440;cursor:pointer;">'
+        +'<input type="checkbox" class="tck" style="margin-top:3px;flex:none;">'
+        +'<span>'+t+'</span></label>';
+  });
+  $('tradeList').innerHTML=html;
+}
+
+function genCard(){
+  var role=$('nRole').value.trim(), range=$('nRange').value.trim(),
+      ask=$('nAsk').value.trim(), floor=$('nFloor').value.trim();
+  if(!role||!range||!ask||!floor){ alert('四个空格都填上，底牌才成其为底牌'); return; }
+  var picked=[];
+  document.querySelectorAll('.tck:checked').forEach(function(c){ picked.push(c.parentNode.querySelector('span').textContent); });
+  var lines=[];
+  lines.push('【底牌清单 · '+role+'】');
+  lines.push('· 市场锚点：'+range);
+  lines.push('· 期望报价：'+ask+'（报区间不报单点，上限是让步空间）');
+  lines.push('· 底线价：'+floor+'（低于就走，不恋战）');
+  lines.push('');
+  lines.push('【现金谈不动时，按顺序抛这些】');
+  if(picked.length===0){
+    lines.push('（你还没勾任何非现金项——钱卡死的时候，它们就是你的筹码，回去勾上）');
+  }else{
+    picked.forEach(function(t,i){ lines.push((i+1)+'. '+t); });
+  }
+  lines.push('');
+  lines.push('【话术底线】');
+  lines.push('· 对方压价："我理解预算有约束，咱们看看整体 package 还有哪些可以调？"');
+  lines.push('· 怕谈崩：雇主整个职业生涯撤 offer 的比例只有约 6%，且多因失礼——礼貌地谈，不丢人。');
+  lines.push('· 数据口径：引用薪酬数据时注明来源和时间，别拿"我朋友说"当锚点。');
+  $('cardOut').innerHTML=lines.join('<br>');
+  $('cardOut').style.display='block';
+}
+
+function calcGain(){
+  var salary=parseFloat($('cSalary').value), raise=parseFloat($('cRaise').value),
+      years=parseInt($('cYears').value,10), g=parseFloat($('cGrowth').value)/100, r=parseFloat($('cReturn').value)/100;
+  if(isNaN(salary)||salary<=0||isNaN(raise)||raise<=0||isNaN(years)||years<=0){ alert('年薪、涨幅、年限都要填，且大于 0'); return; }
+  var diff0=salary*(raise/100);
+  var totalSalary=0, invested=0;
+  for(var t=1;t<=years;t++){
+    var d=diff0*Math.pow(1+g,t-1);
+    totalSalary+=d;
+    invested+=d*Math.pow(1+r,years-t);
+  }
+  var lines=[];
+  lines.push('【这笔账的口径】（参照哈佛 Babcock 复利案例）');
+  lines.push('第一年差额：'+money(diff0)+' 万元');
+  lines.push('按年加薪 '+(g*100).toFixed(1)+'% 滚 '+years+' 年 → 工资累计多拿：'+money(totalSalary)+' 万元');
+  lines.push('差额再按年回报 '+(r*100).toFixed(1)+'% 复利 → 职业生涯总差额：约 '+money(invested)+' 万元');
+  lines.push('');
+  lines.push(money(invested)>=100
+    ? '百万级。这就是"一句话"的复利价格——也是客户愿意付钱买你陪练的原因。'
+    : '数字不大？把涨幅和年限调大试试——谈薪改变的不是这个月工资条，是整条曲线的起点。');
+  $('gainOut').innerHTML=lines.join('<br>');
+  $('gainOut').style.display='block';
+}
+
+var RISKS=[
+  '服务内容已说清：陪练时长、模拟轮次、复盘形式，双方确认并写进聊天记录。',
+  '数据有出处：给客户的市场锚点注明来源和口径，不用"听说"当依据。',
+  '只教方法和陪练：陪客户把话练顺，不代替客户跟 HR 谈判。',
+  '隐私已承诺：客户的 offer 金额、现状与沟通记录仅用于本单，交付后按约定删除。',
+  '不承诺涨幅：只承诺准备过程和演练质量，谈薪结果不打包票。',
+  '红线确认：拒绝越线需求——教人虚构另一份 offer 抬价、承诺谈成幅度的单子，加钱也不接。'
+];
+function renderRisks(){
+  var html='';
+  RISKS.forEach(function(t){
+    html+='<label style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #ece2d4;font-size:14px;line-height:1.6;color:#2c3440;cursor:pointer;">'
+        +'<input type="checkbox" class="rck" onchange="riskCount()" style="margin-top:3px;flex:none;">'
+        +'<span>'+t+'</span></label>';
+  });
+  $('riskList').innerHTML=html;
+}
+function riskCount(){
+  var all=document.querySelectorAll('.rck'), done=document.querySelectorAll('.rck:checked').length;
+  $('riskResult').innerHTML = done===all.length
+    ? '<span style="color:#3d9a5f;font-weight:600;">✓ 六条全绿——这单可以接了。</span>'
+    : '已过 '+done+'/6 条。第六条是红线，前五条是口碑——差一条都别开单。';
+}
+
+renderTrades();
+renderRisks();
+</script>
+</body>
+</html>
