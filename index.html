@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>100 AI Shovels · 手机直用铲子库</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #141923;
+      --muted: #5c6675;
+      --line: #e4e8ef;
+      --accent: #183b66;
+      --accent-soft: #eaf1fb;
+      --ok: #156d47;
+      --ok-soft: #e6f6ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    header {
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+    }
+    .stats {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .search {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+    }
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(24, 59, 102, 0.1);
+    }
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .issue-no {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-live {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .badge-ext {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn:active { opacity: 0.78; }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      flex: 1 1 200px;
+    }
+    .btn-muted {
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex: 1 1 200px;
+    }
+    .btn-ghost {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">AWKN-LAB · 100 AI SHOVELS</div>
+      <h1>用 AI 重做 100 个小生意</h1>
+      <div class="stats">已收录 11 期 · 9 把铲子支持手机直接点开使用（零安装、数据留本地）</div>
+      <input id="q" class="search" type="search" placeholder="搜期数、行业或铲子名（如：简历、回忆录、报价）" autocomplete="off">
+    </header>
+    <main class="list" id="list">
+      <article class="card" data-search="11 简历优化 投了100份简历没回音？先看看机器怎么刷掉你 简历诊断与接单报价工作台">
+        <div class="card-meta">
+          <span class="issue-no">第 11 期 · 简历优化</span>
+          <span class="badge badge-live">手机直用</span>
+        </div>
+        <h2 class="card-title">投了100份简历没回音？先看看机器怎么刷掉你</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="%E7%AC%AC11%E6%9C%9F-%E7%AE%80%E5%8E%86%E4%BC%98%E5%8C%96/%E9%93%B2%E5%AD%90-%E7%AE%80%E5%8E%86%E8%AF%8A%E6%96%AD%E4%B8%8E%E6%8E%A5%E5%8D%95%E6%8A%A5%E4%BB%B7%E5%B7%A5%E4%BD%9C%E5%8F%B0.html" data-track="shovel-11" data-label="第11期-简历优化">打开铲子 · 简历诊断与接单报价工作台</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC11%E6%9C%9F-%E7%AE%80%E5%8E%86%E4%BC%98%E5%8C%96/%E6%96%87%E7%AB%A0.html" data-track="article-11">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="10 AI回忆录 6800万老人想留一本书，AI把三万的门槛打到2880 回忆录访谈提纲与报价计算器">
+        <div class="card-meta">
+          <span class="issue-no">第 10 期 · AI回忆录</span>
+          <span class="badge badge-live">手机直用</span>
+        </div>
+        <h2 class="card-title">6800万老人想留一本书，AI把三万的门槛打到2880</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="%E7%AC%AC10%E6%9C%9F-AI%E5%9B%9E%E5%BF%86%E5%BD%95/%E9%93%B2%E5%AD%90-%E5%9B%9E%E5%BF%86%E5%BD%95%E8%AE%BF%E8%B0%88%E6%8F%90%E7%BA%B2%E4%B8%8E%E6%8A%A5%E4%BB%B7%E8%AE%A1%E7%AE%97%E5%99%A8.html" data-track="shovel-10" data-label="第10期-AI回忆录">打开铲子 · 回忆录访谈提纲与报价计算器</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC10%E6%9C%9F-AI%E5%9B%9E%E5%BF%86%E5%BD%95/%E6%96%87%E7%AB%A0.html" data-track="article-10">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="9 闲鱼挤水分 单量涨了157%，卖家月均还是897块 副业账本挤水分计算器">
+        <div class="card-meta">
+          <span class="issue-no">第 9 期 · 闲鱼挤水分</span>
+          <span class="badge badge-live">手机直用</span>
+        </div>
+        <h2 class="card-title">单量涨了157%，卖家月均还是897块</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="%E7%AC%AC9%E6%9C%9F-%E9%97%B2%E9%B1%BC%E6%8C%A4%E6%B0%B4%E5%88%86/%E9%93%B2%E5%AD%90-%E5%89%AF%E4%B8%9A%E8%B4%A6%E6%9C%AC%E6%8C%A4%E6%B0%B4%E5%88%86%E8%AE%A1%E7%AE%97%E5%99%A8.html" data-track="shovel-9" data-label="第9期-闲鱼挤水分">打开铲子 · 副业账本挤水分计算器</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC9%E6%9C%9F-%E9%97%B2%E9%B1%BC%E6%8C%A4%E6%B0%B4%E5%88%86/%E6%96%87%E7%AB%A0.html" data-track="article-9">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="8 手艺人AI接单 水管工下班了，谁替他接住半夜爆管的电话？ 手艺人合规报价单生成器">
+        <div class="card-meta">
+          <span class="issue-no">第 8 期 · 手艺人AI接单</span>
+          <span class="badge badge-live">手机直用</span>
+        </div>
+        <h2 class="card-title">水管工下班了，谁替他接住半夜爆管的电话？</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="%E7%AC%AC8%E6%9C%9F-%E6%89%8B%E8%89%BA%E4%BA%BAAI%E6%8E%A5%E5%8D%95/%E9%93%B2%E5%AD%90-%E6%89%8B%E8%89%BA%E4%BA%BA%E5%90%88%E8%A7%84%E6%8A%A5%E4%BB%B7%E5%8D%95%E7%94%9F%E6%88%90%E5%99%A8.html" data-track="shovel-8" data-label="第8期-手艺人AI接单">打开铲子 · 手艺人合规报价单生成器</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC8%E6%9C%9F-%E6%89%8B%E8%89%BA%E4%BA%BAAI%E6%8E%A5%E5%8D%95/%E6%96%87%E7%AB%A0.html" data-track="article-8">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="7 政府订单 130 万的政企订单，全被&quot;一人公司&quot;接走了 政企AI订单与补贴自查器">
+        <div class="card-meta">
+          <span class="issue-no">第 7 期 · 政府订单</span>
+          <span class="badge badge-live">手机直用</span>
+        </div>
+        <h2 class="card-title">130 万的政企订单，全被&quot;一人公司&quot;接走了</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="%E7%AC%AC7%E6%9C%9F-%E6%94%BF%E5%BA%9C%E8%AE%A2%E5%8D%95/%E9%93%B2%E5%AD%90-%E6%94%BF%E4%BC%81AI%E8%AE%A2%E5%8D%95%E4%B8%8E%E8%A1%A5%E8%B4%B4%E8%87%AA%E6%9F%A5%E5%99%A8.html" data-track="shovel-7" data-label="第7期-政府订单">打开铲子 · 政企AI订单与补贴自查器</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC7%E6%9C%9F-%E6%94%BF%E5%BA%9C%E8%AE%A2%E5%8D%95/%E6%96%87%E7%AB%A0.html" data-track="article-7">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="6 声音出租 录音一天，月入 4500 美元：把声音租给 AI 的人，凭什么？ ">
+        <div class="card-meta">
+          <span class="issue-no">第 6 期 · 声音出租</span>
+          <span class="badge badge-ext">在线应用</span>
+        </div>
+        <h2 class="card-title">录音一天，月入 4500 美元：把声音租给 AI 的人，凭什么？</h2>
+        <div class="card-actions">
+          <a class="btn btn-muted" href="%E7%AC%AC6%E6%9C%9F-%E5%A3%B0%E9%9F%B3%E5%87%BA%E7%A7%9F/%E6%96%87%E7%AB%A0.html" data-track="article-6" data-label="第6期-声音出租">查看在线应用说明</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC6%E6%9C%9F-%E5%A3%B0%E9%9F%B3%E5%87%BA%E7%A7%9F/%E6%96%87%E7%AB%A0.html" data-track="article-6">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="5 AI萌宠 没有一只真猫的90后姑娘，靠AI橘猫月入10万，凭什么？ AI萌宠角色设定生成器">
+        <div class="card-meta">
+          <span class="issue-no">第 5 期 · AI萌宠</span>
+          <span class="badge badge-live">手机直用</span>
+        </div>
+        <h2 class="card-title">没有一只真猫的90后姑娘，靠AI橘猫月入10万，凭什么？</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="%E7%AC%AC5%E6%9C%9F-AI%E8%90%8C%E5%AE%A0/%E9%93%B2%E5%AD%90-AI%E8%90%8C%E5%AE%A0%E8%A7%92%E8%89%B2%E8%AE%BE%E5%AE%9A%E7%94%9F%E6%88%90%E5%99%A8.html" data-track="shovel-5" data-label="第5期-AI萌宠">打开铲子 · AI萌宠角色设定生成器</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC5%E6%9C%9F-AI%E8%90%8C%E5%AE%A0/%E6%96%87%E7%AB%A0.html" data-track="article-5">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="4 Toy小工具 14岁初中生做了个“假Windows”，凭什么一个月涨粉40万？ Toy小工具创意罗盘">
+        <div class="card-meta">
+          <span class="issue-no">第 4 期 · Toy小工具</span>
+          <span class="badge badge-live">手机直用</span>
+        </div>
+        <h2 class="card-title">14岁初中生做了个“假Windows”，凭什么一个月涨粉40万？</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="%E7%AC%AC4%E6%9C%9F-Toy%E5%B0%8F%E5%B7%A5%E5%85%B7/%E9%93%B2%E5%AD%90-Toy%E5%B0%8F%E5%B7%A5%E5%85%B7%E5%88%9B%E6%84%8F%E7%BD%97%E7%9B%98.html" data-track="shovel-4" data-label="第4期-Toy小工具">打开铲子 · Toy小工具创意罗盘</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC4%E6%9C%9F-Toy%E5%B0%8F%E5%B7%A5%E5%85%B7/%E6%96%87%E7%AB%A0.html" data-track="article-4">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="3 闲鱼AI接单 在闲鱼卖 AI 服务的人，一个月到底赚多少？ AI接单需求诊断器">
+        <div class="card-meta">
+          <span class="issue-no">第 3 期 · 闲鱼AI接单</span>
+          <span class="badge badge-live">手机直用</span>
+        </div>
+        <h2 class="card-title">在闲鱼卖 AI 服务的人，一个月到底赚多少？</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="%E7%AC%AC3%E6%9C%9F-%E9%97%B2%E9%B1%BCAI%E6%8E%A5%E5%8D%95/%E9%93%B2%E5%AD%90-AI%E6%8E%A5%E5%8D%95%E9%9C%80%E6%B1%82%E8%AF%8A%E6%96%AD%E5%99%A8.html" data-track="shovel-3" data-label="第3期-闲鱼AI接单">打开铲子 · AI接单需求诊断器</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC3%E6%9C%9F-%E9%97%B2%E9%B1%BCAI%E6%8E%A5%E5%8D%95/%E6%96%87%E7%AB%A0.html" data-track="article-3">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="2 多平台带货 不会外语的义乌老板娘，怎么把袜子卖到全世界？ 多平台内容适配器">
+        <div class="card-meta">
+          <span class="issue-no">第 2 期 · 多平台带货</span>
+          <span class="badge badge-live">手机直用</span>
+        </div>
+        <h2 class="card-title">不会外语的义乌老板娘，怎么把袜子卖到全世界？</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="%E7%AC%AC2%E6%9C%9F-%E5%A4%9A%E5%B9%B3%E5%8F%B0%E5%B8%A6%E8%B4%A7/%E9%93%B2%E5%AD%90-%E5%A4%9A%E5%B9%B3%E5%8F%B0%E5%86%85%E5%AE%B9%E9%80%82%E9%85%8D%E5%99%A8.html" data-track="shovel-2" data-label="第2期-多平台带货">打开铲子 · 多平台内容适配器</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC2%E6%9C%9F-%E5%A4%9A%E5%B9%B3%E5%8F%B0%E5%B8%A6%E8%B4%A7/%E6%96%87%E7%AB%A0.html" data-track="article-2">读全文</a>
+        </div>
+      </article>
+      <article class="card" data-search="1 小红书带货 小红书一年成交 8000 亿，普通人入场为什么先卡在写笔记？ ">
+        <div class="card-meta">
+          <span class="issue-no">第 1 期 · 小红书带货</span>
+          <span class="badge badge-ext">在线应用</span>
+        </div>
+        <h2 class="card-title">小红书一年成交 8000 亿，普通人入场为什么先卡在写笔记？</h2>
+        <div class="card-actions">
+          <a class="btn btn-muted" href="%E7%AC%AC1%E6%9C%9F-%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%B8%A6%E8%B4%A7/%E6%96%87%E7%AB%A0.html" data-track="article-1" data-label="第1期-小红书带货">查看在线应用说明</a>
+          <a class="btn btn-ghost" href="%E7%AC%AC1%E6%9C%9F-%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%B8%A6%E8%B4%A7/%E6%96%87%E7%AB%A0.html" data-track="article-1">读全文</a>
+        </div>
+      </article>
+    </main>
+    <div class="empty" id="empty">没有匹配的期数或铲子</div>
+    <footer>开源仓库：github.com/AWKN-Lab/100-ai-shovels</footer>
+  </div>
+  <script>
+    (function () {
+      var input = document.getElementById("q");
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+      var empty = document.getElementById("empty");
+      input.addEventListener("input", function () {
+        var kw = input.value.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (c) {
+          var ok = !kw || c.getAttribute("data-search").toLowerCase().indexOf(kw) !== -1;
+          c.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        });
+        empty.style.display = shown === 0 ? "block" : "none";
+      });
+      var beaconEndpoint = "";
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest("a[data-track]");
+        if (!a) return;
+        var key = "shovel_click_" + a.getAttribute("data-track");
+        try {
+          var n = parseInt(localStorage.getItem(key) || "0", 10) + 1;
+          localStorage.setItem(key, String(n));
+        } catch (_) {}
+        if (beaconEndpoint && navigator.sendBeacon) {
+          navigator.sendBeacon(beaconEndpoint, JSON.stringify({
+            event: a.getAttribute("data-track"),
+            ts: Date.now()
+          }));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
